@@ -1,0 +1,81 @@
+.pizza-contenedor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  padding-right: 20px;
+}
+
+
+@media (min-width: 1200px) {
+  .pizza-contenedor {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.tarjeta-pizza {
+  background: rgba(255, 253, 253, 0.7);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100%;
+  width: 350px;         
+  height: 550px;       
+  padding: 30px;       
+  font-size: 1rem;   
+
+}
+.tarjeta-pizza:hover {
+  transform: scale(1.03);
+  transition: transform 0.2s ease-in-out;
+}
+
+.total-compra {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #110e0d;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.ingredientes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+.btn-agregar {
+   background-color: #ff4213; /* Verde semilla */      /* Azul profesional */
+  color: white;                    /* Texto blanco */
+  border: none;                    /* Sin borde */
+  border-radius: 8px;              /* Bordes redondeados */
+  padding: 10px 20px;              /* Espaciado interno */
+  font-size: 1rem;                 /* Tamaño de texto */
+  font-weight: bold;              /* Texto en negrita */
+  cursor: pointer;                /* Cursor tipo botón */
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); /* Sombra suave */
+  margin-top: 10px;
+}
+
+.btn-agregar:hover {
+  background-color: #f37f32;       /* Azul más oscuro al pasar el mouse */
+  transform: scale(1.05);          /* Efecto de agrandamiento */
+}
+
+.precio {
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: #110e0d;
+  font-family: 'Times New Roman', Times, serif
+}
