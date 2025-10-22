@@ -1,0 +1,80 @@
+/* Contenedor general */
+.texto {
+  color: #fff;
+  overflow: hidden;
+  margin: 20px auto;
+  max-width: 800px;
+  width: 100%;
+  padding: 20px;
+  width: 100%;
+  max-width: 800px;
+  margin-right: 100px; /* Ajustá este valor según cuánto quieras moverlo */
+  position: relative;
+  z-index: 1;
+
+}
+
+/* Alineación del contenido */
+.texto-grid {
+  display: flex;
+  
+ 
+}
+
+/* Imagen oculta */
+.texto-image {
+  display: none;
+  
+}
+
+/* Contenido del texto */
+.texto-contenido {
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+  margin: 0 auto 0 0; /* ⬅️ margen izquierdo */
+  text-align: justify;;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #ffffff;
+  font-size: clamp(2rem, 6vw, 4rem);
+  animation: fadeInUp 1.5s ease-out forwards;
+  margin-top: 1rem;
+}
+
+/* Título */
+.texto-contenido h1 {
+  font-size: 3.5rem;
+  margin-bottom: 15px;
+}
+
+/* Párrafo */
+.texto-contenido p {
+  line-height: 1.6;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+/* Responsive para pantallas chicas */
+@media (max-width: 768px) {
+  .texto-grid {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .texto-contenido {
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .texto-contenido h1 {
+    font-size: 2rem;
+  }
+
+  .texto-contenido p {
+    font-size: 1rem;
+  }
+}
+
