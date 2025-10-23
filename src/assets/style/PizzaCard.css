@@ -1,0 +1,60 @@
+body {
+ 
+    background-image: url('../imagenes/FONDO4.jpg');
+    
+}
+.pizza-contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 20px;
+  padding: 20px;
+}
+
+.tarjeta-pizza {
+  background: rgba(255, 253, 253, 0.7);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 300px;
+  height: 500px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ingredientes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+.total-compra {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.total-compra button {
+  margin: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-vaciar {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.btn-confirmar {
+  background-color: #27ae60;
+  color: white;
+}
+
+.btn-seguir {
+  background-color: #3498db;
+  color: white;
+}
