@@ -1,5 +1,3 @@
-import React from 'react';
-import "../assets/style/home.css";
 
 
 function Footer() {

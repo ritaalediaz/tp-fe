@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react'; //useContext: para acceder al carrito (pedidoLista) y funciones del contexto //useState: para manejar los estados locales como pago, envio, y si el pedido fue enviado
 import { useNavigate } from 'react-router-dom';//useNavigate: para redirigir al usuario después de confirmar
-import { PedidoContext } from '../context/PedidoContext'; //PedidoContext: tu contexto global donde guardás el pedido //useContext: para acceder al carrito (pedidoLista) y funciones del contexto //useState: para manejar los estados locales como pago, envio, y si el pedido fue enviado
+import { PedidoContext } from '../context/PedidoContext'; //PedidoContext: tu contexto global donde guardás el pedido
 import '../assets/style/PedidoCompleto.css';
 
 function PedidoCompleto() {
@@ -34,7 +34,7 @@ function PedidoCompleto() {
     };
 
     try {
-      const response = await fetch('http://localhost:5173/pedidos', {
+      const response = await fetch('http://localhost:3000/pedidos', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(pedidoCompleto)

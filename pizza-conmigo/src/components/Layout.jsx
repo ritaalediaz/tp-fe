@@ -9,7 +9,9 @@ const backgrounds = {
 '/pizzas': 'url("/imagenes/FONDO4.jpg")',
 '/contacto': 'url("/imagenes/FONDO3.jpg")',
 '/personalizarpizzas': 'url("/imagenes/FONDO5.jpg")',
-
+'/iniciar-sesion': 'url("/imagenes/FONDO3.jpg")',
+'/registro': 'url("/imagenes/FONDO3.jpg")',
+'/pedido': 'url("/imagenes/FONDO5.jpg")'
 };
 
 export default function Layout({ children }) {
