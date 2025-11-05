@@ -1,17 +1,18 @@
+
 .pizza-contenedor1 {
   display: flex;
   justify-content: center;
   padding: 80px 20px;
-  margin-left: 500px;
- 
+  background-color: #f5f5f5;
 }
 
 .tarjeta-pizza1 {
-  background-color: #eecc0b;
+  background-color: #ffffff;
+  border: 2px solid #bebdbd;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   padding: 30px;
-  max-width: 600px;
+  max-width: 1200px;
   width: 100%;
 }
 
@@ -22,32 +23,48 @@
   text-align: center;
 }
 
-.tarjeta-pizza1 h3 {
-  font-size: 20px;
-  margin-top: 25px;
-  margin-bottom: 10px;
-  color: #333;
-}
-
 .input {
   width: 100%;
   padding: 10px 14px;
-  margin-bottom: 20px;
   font-size: 16px;
-  border: 2px solid #ddd;
+  border: 2px solid #777070;
   border-radius: 8px;
   outline: none;
   transition: border-color 0.3s;
+  margin-bottom: 10px;
 }
 
 .input:focus {
   border-color: #d62828;
 }
 
+.seccion-horizontal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: space-between;
+  background-color: #ffffff;
+  padding: 20px 0;
+}
+
+.bloque-opciones {
+  flex: 1 1 300px;
+  background-color: #fcf2cd;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.bloque-opciones h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
 .ingredientes-lista {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .form-group {
@@ -55,7 +72,7 @@
   align-items: center;
   gap: 10px;
   font-size: 16px;
-  color: #444;
+  color: #4b4a4a;
 }
 
 .form-group input[type="radio"],
@@ -68,7 +85,7 @@
 .precio {
   font-size: 20px;
   font-weight: bold;
-  margin-top: 30px;
+  margin-top: 20px;
   text-align: center;
   color: #2a9d8f;
 }
@@ -81,11 +98,59 @@
   font-size: 16px;
   border-radius: 8px;
   cursor: pointer;
-  margin-top: 20px;
+  margin-top: 10px;
   width: 100%;
   transition: background-color 0.3s;
 }
 
 .btn-agregar:hover {
   background-color: #b71c1c;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .seccion-horizontal {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .bloque-opciones {
+    flex: 1 1 100%;
+  }
+
+  .input {
+    font-size: 15px;
+  }
+
+  .form-group {
+    font-size: 15px;
+  }
+
+  .btn-agregar {
+    font-size: 15px;
+    padding: 10px 16px;
+  }
+
+  .precio {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 500px) {
+  .tarjeta-pizza1 h2 {
+    font-size: 24px;
+  }
+
+  .bloque-opciones h3 {
+    font-size: 18px;
+  }
+
+  .form-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-group input {
+    margin-bottom: 5px;
+  }
 }

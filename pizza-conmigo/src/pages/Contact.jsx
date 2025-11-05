@@ -1,27 +1,62 @@
 import { useState } from 'react';
-import '../assets/style/contacto.css'; 
+import '../assets/style/contacto.css';
 
 function Contact() {
-  const [formData, setFormData] = useState({ //formData: guarda los valores de cada campo del formulario.
-    nombre: '',                               //setFormData: es la función que actualiza esos valores.
+  const [formData, setFormData] = useState({
+    nombre: '',
     apellido: '',
     telefono: '',
     email: '',
     comentario: ''
   });
 
-  const handleChange = (e) => {         //Cada vez que el usuario escribe en un campo, esta función se ejecuta.
-    const { name, value } = e.target;  //e.target.name identifica qué campo se está modificando.
-    setFormData(prev => ({             //e.target.value es el nuevo valor que el usuario escribió.
-      ...prev,                         //...prev mantiene los valores anteriores y actualiza solo el campo que cambió.
+  const [enviado, setEnviado] = useState(false);
+  const [errores, setErrores] = useState({});
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
       [name]: value
+    }));
+    setErrores(prev => ({
+      ...prev,
+      [name]: ''
     }));
   };
 
+  const validar = () => {
+    const nuevosErrores = {};
+    const { nombre, apellido, telefono, email, comentario } = formData;
+
+    if (!nombre.trim()) nuevosErrores.nombre = 'El nombre es obligatorio.';
+    if (!apellido.trim()) nuevosErrores.apellido = 'El apellido es obligatorio.';
+    if (!/^\d{7,15}$/.test(telefono)) nuevosErrores.telefono = 'Teléfono inválido. Solo números entre 7 y 15 dígitos.';
+    if (!/\S+@\S+\.\S+/.test(email)) nuevosErrores.email = 'Email inválido.';
+    if (!comentario.trim()) nuevosErrores.comentario = 'El comentario no puede estar vacío.';
+
+    return nuevosErrores;
+  };
+
   const handleSubmit = (e) => {
-    e.preventDefault();//e.preventDefault() evita que la página se recargue al enviar el formulario.
+    e.preventDefault();
+    const erroresValidados = validar();
+
+    if (Object.keys(erroresValidados).length > 0) {
+      setErrores(erroresValidados);
+      setEnviado(false);
+      return;
+    }
+
     console.log('Formulario enviado:', formData);
-    // Aquí podrías enviar los datos al backend con fetch o axios
+    setEnviado(true);
+    setFormData({
+      nombre: '',
+      apellido: '',
+      telefono: '',
+      email: '',
+      comentario: ''
+    });
   };
 
   return (
@@ -29,7 +64,7 @@ function Contact() {
       <div className="contenedor-formulario">
         <h2 id="titulo"><span>Dejános tu Comentario...</span></h2>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate>
           <div className="form-group">
             <label htmlFor="nombre">Nombre:</label>
             <input
@@ -39,7 +74,11 @@ function Contact() {
               className="input"
               value={formData.nombre}
               onChange={handleChange}
+              placeholder="Tu Nombre"
+              maxLength={20}
+              required
             />
+            {errores.nombre && <p className="error">{errores.nombre}</p>}
           </div>
 
           <div className="form-group">
@@ -51,7 +90,11 @@ function Contact() {
               className="input"
               value={formData.apellido}
               onChange={handleChange}
+              placeholder="Tu Apellido"
+              maxLength={20}
+              required
             />
+            {errores.apellido && <p className="error">{errores.apellido}</p>}
           </div>
 
           <div className="form-group">
@@ -63,7 +106,11 @@ function Contact() {
               className="input"
               value={formData.telefono}
               onChange={handleChange}
+              placeholder="Ej: 1123456789"
+              maxLength={15}
+              required
             />
+            {errores.telefono && <p className="error">{errores.telefono}</p>}
           </div>
 
           <div className="form-group">
@@ -75,7 +122,11 @@ function Contact() {
               className="input"
               value={formData.email}
               onChange={handleChange}
+              placeholder="correo@ejemplo.com"
+              maxLength={30}
+              required
             />
+            {errores.email && <p className="error">{errores.email}</p>}
           </div>
 
           <div className="form-group">
@@ -88,11 +139,15 @@ function Contact() {
               className="input"
               value={formData.comentario}
               onChange={handleChange}
+              placeholder="Escribe tu mensaje aquí..."
+              maxLength={500}
               required
             />
+            {errores.comentario && <p className="error">{errores.comentario}</p>}
           </div>
 
           <button type="submit" className="btn-enviar">Enviar</button>
+          {enviado && <p className="mensaje-exito">¡Tu mensaje fue enviado correctamente!</p>}
         </form>
       </div>
     </div>

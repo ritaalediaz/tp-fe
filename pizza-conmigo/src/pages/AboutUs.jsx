@@ -1,4 +1,5 @@
-
+import React from 'react'
+import "../assets/style/aboutus.css";
 function AboutUs() {
   return (
     <section className="texto">

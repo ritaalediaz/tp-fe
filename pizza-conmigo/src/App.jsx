@@ -3,6 +3,10 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 // 🧩 Componentes
 import Layout from '../src/components/Layout';
 import { PedidoProvider } from './context/PedidoContext';
+import AuthPage from './components/AuthPage';
+import LoginForm from './components/LoginForm';
+import RegisterForm from './components/RegisterForm';
+
 
 // 📄 Páginas
 import Home from './pages/Home';
@@ -12,6 +16,8 @@ import PersonalizarPizza from './pages/PersonalizarPizza';
 import PizzaCard from './pages/PizzaCard';
 import PedidoCompleto from './pages/PedidoCompleto';
 import { PedidoContext } from './context/PedidoContext';
+import CrudUsuarios from './pages/CrudUsuarios'; 
+
 
 
 // 🎨 Estilos
@@ -19,7 +25,7 @@ import './assets/style/home.css';
 import './assets/style/contacto.css';
 import './assets/style/aboutus.css';
 import './assets/style/PizzaCard.css';
-import './assets/style/registro.css';
+import './assets/style/Registro.css';
 
 
 import './App.css'
@@ -37,7 +43,10 @@ function App() {
           <Route path="/pizzas" element={<PizzaCard />} />
           <Route path="/personalizarpizzas" element={<PersonalizarPizza />} />
           <Route path="/pedido" element={<PedidoCompleto />} />
-        
+          <Route path="/iniciar-sesion" element={<LoginForm />} />
+          <Route path="/registro" element={<RegisterForm />} />
+          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/usuarios" element={<CrudUsuarios />} />
         </Routes>
       </Layout>
     </Router>

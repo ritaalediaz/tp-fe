@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 //Esta página va a permitir al usuario:
 // Elegir ingredientes desde una lista
 //Ver el precio actualizado
@@ -5,10 +6,10 @@
 
 
 import { useState, useContext } from 'react';
-import { useNavigate } from 'react-router-dom'; // 👈 Importar para redirección
+import { useNavigate } from 'react-router-dom';
 import { ingredientes } from '../data/ingredientes';
 import { PedidoContext } from '../context/PedidoContext';
-;
+import '../assets/style/PersonalizarPizza.css';
 
 function PersonalizarPizza() {
   const [nombrePizza, setNombrePizza] = useState('');
@@ -16,7 +17,7 @@ function PersonalizarPizza() {
   const [salsa, setSalsa] = useState(null);
   const [toppings, setToppings] = useState([]);
   const { setPedidoLista } = useContext(PedidoContext);
-  const navigate = useNavigate(); // 👈 Inicializar navegación
+  const navigate = useNavigate();
 
   const toggleTopping = (item) => {
     const ya = toppings.find(i => i.id === item.id);
@@ -48,10 +49,8 @@ function PersonalizarPizza() {
     };
 
     setPedidoLista(prev => [...prev, pizzaPersonalizada]);
-
-    alert (`Agregaste "${nombrePizza}" al carrito por $${total}`);
-
-    navigate('/pedido'); // 👈 Redirige a la página de pedido
+    alert(`Agregaste "${nombrePizza}" al carrito por $${total}`);
+    navigate('/pedido');
   };
 
   return (
@@ -67,48 +66,56 @@ function PersonalizarPizza() {
           className="input"
         />
 
-        <h3>Elegí tu masa</h3>
-        <div className="ingredientes-lista">
-          {ingredientes.masa.map(item => (
-            <label key={item.id} className="form-group">
-              <input
-                type="radio"
-                name="masa"
-                checked={masa?.id === item.id}
-                onChange={() => setMasa(item)}
-              />
-              {item.nombre} (${item.precio})
-            </label>
-          ))}
-        </div>
+        <div className="seccion-horizontal">
+          <div className="bloque-opciones">
+            <h3>Elegí tu masa</h3>
+            <div className="ingredientes-lista">
+              {ingredientes.masa.map(item => (
+                <label key={item.id} className="form-group">
+                  <input
+                    type="radio"
+                    name="masa"
+                    checked={masa?.id === item.id}
+                    onChange={() => setMasa(item)}
+                  />
+                  {item.nombre} (${item.precio})
+                </label>
+              ))}
+            </div>
+          </div>
 
-        <h3>Elegí tu salsa</h3>
-        <div className="ingredientes-lista">
-          {ingredientes.salsa.map(item => (
-            <label key={item.id} className="form-group">
-              <input
-                type="radio"
-                name="salsa"
-                checked={salsa?.id === item.id}
-                onChange={() => setSalsa(item)}
-              />
-              {item.nombre} (${item.precio})
-            </label>
-          ))}
-        </div>
+          <div className="bloque-opciones">
+            <h3>Elegí tu salsa</h3>
+            <div className="ingredientes-lista">
+              {ingredientes.salsa.map(item => (
+                <label key={item.id} className="form-group">
+                  <input
+                    type="radio"
+                    name="salsa"
+                    checked={salsa?.id === item.id}
+                    onChange={() => setSalsa(item)}
+                  />
+                  {item.nombre} (${item.precio})
+                </label>
+              ))}
+            </div>
+          </div>
 
-        <h3>Elegí tus toppings</h3>
-        <div className="ingredientes-lista">
-          {ingredientes.toppings.map(item => (
-            <label key={item.id} className="form-group">
-              <input
-                type="checkbox"
-                checked={toppings.some(i => i.id === item.id)}
-                onChange={() => toggleTopping(item)}
-              />
-              {item.nombre} (${item.precio})
-            </label>
-          ))}
+          <div className="bloque-opciones">
+            <h3>Elegí tus toppings</h3>
+            <div className="ingredientes-lista">
+              {ingredientes.toppings.map(item => (
+                <label key={item.id} className="form-group">
+                  <input
+                    type="checkbox"
+                    checked={toppings.some(i => i.id === item.id)}
+                    onChange={() => toggleTopping(item)}
+                  />
+                  {item.nombre} (${item.precio})
+                </label>
+              ))}
+            </div>
+          </div>
         </div>
 
         <p className="precio">Total: ${total}</p>

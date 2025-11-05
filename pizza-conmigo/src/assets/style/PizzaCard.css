@@ -55,22 +55,22 @@
   margin: 20px 0;
 }
 .btn-agregar {
-   background-color: #ff4213; /* Verde semilla */      /* Azul profesional */
-  color: white;                    /* Texto blanco */
-  border: none;                    /* Sin borde */
-  border-radius: 8px;              /* Bordes redondeados */
-  padding: 10px 20px;              /* Espaciado interno */
-  font-size: 1rem;                 /* Tamaño de texto */
-  font-weight: bold;              /* Texto en negrita */
-  cursor: pointer;                /* Cursor tipo botón */
+   background-color: #ff4213; 
+  color: white;                    
+  border: none;                    
+  border-radius: 8px;              
+  padding: 10px 20px;              
+  font-size: 1rem;                 
+  font-weight: bold;              
+  cursor: pointer;                
   transition: background-color 0.3s ease, transform 0.2s ease;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); /* Sombra suave */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); 
   margin-top: 10px;
 }
 
 .btn-agregar:hover {
-  background-color: #f37f32;       /* Azul más oscuro al pasar el mouse */
-  transform: scale(1.05);          /* Efecto de agrandamiento */
+  background-color: #f37f32;       
+  transform: scale(1.05);         
 }
 
 .precio {
@@ -78,4 +78,83 @@
   font-weight: bold;
   color: #110e0d;
   font-family: 'Times New Roman', Times, serif
+}
+
+.btn-vaciar,
+.btn-confirmar,
+.btn-seguir {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+
+.btn-vaciar {
+  background-color: #ff0800;
+  color: white;
+}
+.btn-vaciar:hover {
+  background-color: #75130f;
+  transform: scale(1.05);
+}
+
+
+.btn-confirmar {
+  background-color: #f36f17;
+  color: white;
+}
+.btn-confirmar:hover {
+  background-color: #db8c14;
+  transform: scale(1.05);
+}
+
+.btn-seguir {
+  background-color: #50ad58;
+  color: white;
+}
+.btn-seguir:hover {
+  background-color: #85c27c;
+  transform: scale(1.05);
+}
+.total-compra {
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 40px auto;
+  max-width: 600px;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #110e0d;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.botones-acciones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .btn-vaciar,
+  .btn-confirmar,
+  .btn-seguir {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  .total-compra {
+    padding: 15px;
+    font-size: 1.2rem;
+  }
 }
