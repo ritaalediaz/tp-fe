@@ -7,8 +7,8 @@
   width: 100%;
   padding: 20px;
   width: 100%;
-  max-width: 800px;
-  margin-right: 100px; /* Ajustá este valor según cuánto quieras moverlo */
+  max-width: 900px;
+  margin-right: 70px; 
   position: relative;
   z-index: 1;
 
@@ -27,30 +27,17 @@
   
 }
 
-/* Contenido del texto */
-.texto-contenido {
-  width: 100%;
-  max-width: 600px;
-  padding: 20px;
-  margin: 0 auto 0 0; /* ⬅️ margen izquierdo */
-  text-align: justify;;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  color: #ffffff;
-  font-size: clamp(2rem, 6vw, 4rem);
-  animation: fadeInUp 1.5s ease-out forwards;
-  margin-top: 1rem;
-}
 
 /* Título */
 .texto-contenido h1 {
   font-size: 3.5rem;
-  margin-bottom: 15px;
+  margin-bottom: 60px;
   position: relative;
   overflow: hidden;
   color: #fff;
+  transform: translateY(45px);
+  text-shadow: 5px 5px 10px rgba(0,0,0,0.6);
+  
 }
 .texto-contenido h1::after {
   content: '';
@@ -71,12 +58,27 @@
 /* Párrafo */
 .texto-contenido p {
   line-height: 1.6;
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   margin-bottom: 20px;
+  text-align: justify;
+  transform: translateY(40px);
+  opacity: 0;
+  animation: aparecerTexto 1.5s ease-out 0.5s forwards;
+}
+/* Animación de entrada */
+@keyframes aparecerTexto {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
-/* Responsive para pantallas chicas */
-@media (max-width: 768px) {
+@media (min-width: 768px) and (max-width: 991px)
+ {
   .texto-grid {
     justify-content: center;
     text-align: center;
@@ -96,3 +98,44 @@
   }
 }
 
+@media (min-width: 1200px) and (max-width: 1599px)
+ {
+  .texto-grid {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .texto-contenido {
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .texto-contenido h1 {
+    font-size: 2rem;
+  }
+
+  .texto-contenido p {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1600px) and (max-width: 1999px)
+ {
+  .texto-grid {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .texto-contenido {
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .texto-contenido h1 {
+    font-size: 2rem;
+  }
+
+  .texto-contenido p {
+    font-size: 1rem;
+  }
+}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import '../assets/style/contacto.css';
 
 function Contact() {
@@ -48,14 +49,32 @@ function Contact() {
       return;
     }
 
-    console.log('Formulario enviado:', formData);
-    setEnviado(true);
-    setFormData({
-      nombre: '',
-      apellido: '',
-      telefono: '',
-      email: '',
-      comentario: ''
+    // Enviar con EmailJS
+    emailjs.send(
+      'service_t4yey3v',         // Tu Service ID
+      'template_g5z927s',        // Tu Template ID
+      {
+        nombre: formData.nombre,
+        apellido: formData.apellido,
+        telefono: formData.telefono,
+        email: formData.email,
+        comentario: formData.comentario
+      },
+      'yOGfGlzhWIi4o2aLD'         // Tu Public Key
+    )
+    .then(() => {
+      setEnviado(true);
+      setFormData({
+        nombre: '',
+        apellido: '',
+        telefono: '',
+        email: '',
+        comentario: ''
+      });
+    })
+    .catch((error) => {
+      console.error('❌ Error al enviar consulta:', error);
+      alert('Hubo un problema al enviar tu consulta');
     });
   };
 
@@ -147,7 +166,7 @@ function Contact() {
           </div>
 
           <button type="submit" className="btn-enviar">Enviar</button>
-          {enviado && <p className="mensaje-exito">¡Tu mensaje fue enviado correctamente!</p>}
+          {enviado && <p className="mensaje-exito">¡Gracias por tu mensaje! Te vamos a responder muy pronto 🍕</p>}
         </form>
       </div>
     </div>

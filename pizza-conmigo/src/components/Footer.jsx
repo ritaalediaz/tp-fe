@@ -1,7 +1,5 @@
 import React from 'react';
-import "../assets/style/home.css";
-
-
+import '../assets/style/footer.css';
 function Footer() {
   return (
    <footer className="mi-footer">

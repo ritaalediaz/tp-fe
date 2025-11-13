@@ -13,12 +13,12 @@ function RegisterForm() {
   const registrarUsuario = async () => {
     if (usuario && correo && clave) {
       try {
-        await axios.post('http://localhost:5173/clientes', {
+        await axios.post('http://localhost:3000/clientes', {
           nombre_usuario: usuario.trim(),
           email: correo,
           contraseña: clave,
         });
-        alert('Registro completado');
+        alert('Registro completo');
         navigate('/usuarios');
       } catch (error) {
         const mensaje = error.response?.data?.message || 'Error al registrar';
