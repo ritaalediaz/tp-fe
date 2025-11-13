@@ -212,7 +212,7 @@ iframe {
   .contenedor-formulario {
     padding: 30px;
     max-width: 1000px;
-    margin-left: 150px; /* 👉 margen hacia la derecha */
+    margin-left: 150px; 👉 margen hacia la derecha 
     margin-right: auto;
 
 
@@ -220,7 +220,7 @@ iframe {
 @media (min-width: 1600px) and (max-width: 1999px) {
   .contenedor-formulario {
     max-width: 1200px;
-    margin-left: 250px; /* 👉 más margen */
+    margin-left: 250px; /* 👉 más margen 
     margin-right: auto;
   }
 
@@ -230,6 +230,6 @@ iframe {
   .contenedor-formulario {
     padding: 50px;
     max-width: 1400px;
-    margin-left: 400px; /* 👉 aún más margen */
+    margin-left: 400px; /* 👉 aún más margen 
     margin-right: auto;
   }

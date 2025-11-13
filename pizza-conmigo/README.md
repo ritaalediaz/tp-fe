@@ -1,16 +1,42 @@
-# React + Vite
+readme
+# 🍕 Pizza Conmigo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web fullstack para personalizar, comprar y gestionar pedidos de pizza.  
+Proyecto final de la cursada Full Stack, desarrollado en equipo.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tecnologías
 
-## React Compiler
+- *Frontend:* React + Vite
+- *Backend:* NestJS + PostgreSQL
+- *Estilos:* CSS + Bootstrap
+- *EmailJS:* para contacto sin backend
+- *Deploy:* Vercel (frontend) y Render (backend)
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## ✨ Funcionalidades principales
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Registro e inicio de sesión
+- Personalización de pizzas con ingredientes
+- Carrito y resumen de compra
+- Formulario de contacto con EmailJS
+- Panel de administración (CRUD de clientes)
+- Validaciones en frontend y backend
+- Mensajes cálidos y amigables para el usuario
+
+---
+
+## 🧑‍💻 Cómo correr el proyecto localmente
+
+### 🔹 Frontend
+
+```bash
+cd TP-FINAL-FE
+npm install
+npm run dev
+
+cd TP-FINAL-BE
+npm install
+npm run start:dev
