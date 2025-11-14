@@ -6,8 +6,19 @@ const Home = () => {
   const [mostrarLogo, setMostrarLogo] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setMostrarLogo(false), 3500);
-    return () => clearTimeout(timer);
+    // Bloquear scroll mientras se muestra el logo
+    document.body.style.overflow = "hidden";
+
+    const timer = setTimeout(() => {
+      setMostrarLogo(false);
+      // Liberar scroll cuando desaparece el logo
+      document.body.style.overflow = "auto";
+    }, 3500);
+
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = "auto";
+    };
   }, []);
 
   return (

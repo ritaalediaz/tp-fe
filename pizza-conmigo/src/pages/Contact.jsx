@@ -60,7 +60,9 @@ function Contact() {
         email: formData.email,
         comentario: formData.comentario
       },
+
       'y0JGtG2WHNka2aLD'         // Tu Public Key
+
     )
     .then(() => {
       setEnviado(true);
@@ -172,5 +174,6 @@ function Contact() {
     </div>
   );
 }
+
 
 export default Contact;

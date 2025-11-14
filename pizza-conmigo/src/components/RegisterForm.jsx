@@ -18,7 +18,7 @@ function RegisterForm() {
           email: correo,
           contraseña: clave,
         });
-        alert('Registro completado');
+        alert('Registro completo');
         navigate('/usuarios');
       } catch (error) {
         const mensaje = error.response?.data?.message || 'Error al registrar';

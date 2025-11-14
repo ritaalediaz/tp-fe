@@ -7,25 +7,28 @@ function PedidoCompleto() {
   const { pedidoLista, setPedidoLista, setPedido } = useContext(PedidoContext);
   const [pago, setPago] = useState('');
   const [envio, setEnvio] = useState('');
+  const [direccion, setDireccion] = useState('');
   const [pedidoEnviado, setPedidoEnviado] = useState(false);
   const navigate = useNavigate();
 
   const totalFinal = pedidoLista.reduce((acc, pizza) => acc + pizza.subtotal, 0);
 
   const confirmarPedido = async () => {
-    if (!pago || !envio) {
-      alert('Seleccioná medio de pago y forma de envío');
+    if (!pago || !envio || !direccion) {
+      alert('Completá todos los campos');
       return;
     }
 
-    const nombre_usuario = 'rita123'; // Reemplazalo si tenés el usuario en contexto
+    const nombre_usuario = 'rita123'; // Reemplazalo si lo tenés en contexto
 
     const pedidoBase = {
       monto: totalFinal,
-      direccion_envio: envio,
+      direccion_envio: direccion,
       cantidad: pedidoLista.length,
       fecha: new Date(),
-      nombre_usuario
+      nombre_usuario,
+      forma_envio: envio,
+      medio_pago: pago
     };
 
     console.log('📦 Pedido a enviar:', pedidoBase);
@@ -81,6 +84,7 @@ function PedidoCompleto() {
           <>
             <h2>🎉 ¡Pedido confirmado!</h2>
             <p>Has elegido pagar con <strong>{pago}</strong> y recibir tu pedido por <strong>{envio}</strong>.</p>
+            <p>Dirección: <strong>{direccion}</strong></p>
             <p>Gracias por tu compra. Tu pedido está en preparación 🍕</p>
             <button className="btn-agregar" onClick={() => navigate('/home')}>
               Volver al inicio
@@ -106,6 +110,16 @@ function PedidoCompleto() {
                 </ul>
 
                 <p className="precio">💰 Total: ${totalFinal}</p>
+
+                <section>
+                  <h3>📍 Dirección de envío</h3>
+                  <input
+                    type="text"
+                    placeholder="Ej: Av. Siempre Viva 123"
+                    value={direccion}
+                    onChange={(e) => setDireccion(e.target.value)}
+                  />
+                </section>
 
                 <section>
                   <h3>💳 Medio de pago</h3>
