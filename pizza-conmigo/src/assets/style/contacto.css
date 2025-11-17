@@ -106,6 +106,62 @@ iframe {
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
+/* Fondo del popup */
+.swal2-popup {
+  background: #fefefe;
+  border-radius: 12px;
+  padding: 25px;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Título */
+.swal2-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* Texto */
+.swal2-html-container {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Ícono */
+.swal2-icon {
+  border: none;
+  box-shadow: none;
+}
+
+/* Botón de confirmación */
+.swal2-confirm {
+  background: linear-gradient(135deg, #ff6b6b, #ffcc25);
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.swal2-confirm:hover {
+  background: red
+}
+
+/* Botón de cancelar (si lo usás) */
+.swal2-cancel {
+  background: #ddd;
+  color: #333;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.swal2-cancel:hover {
+  background: #bbb;
+}
 /* 📱 Móviles muy pequeños: 320–374px 
 @media (max-width: 374px) {
   .contenedor-formulario {

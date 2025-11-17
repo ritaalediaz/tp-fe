@@ -1,25 +1,32 @@
-import { useState, useContext } from 'react';
+import { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { pizzas } from '../data/pizzas';
 import PizzaCardItem from '../components/PizzaCardItem';
 import { PedidoContext } from '../context/PedidoContext';
+import Swal from 'sweetalert2';
 import '../assets/style/PizzaCard.css';
 
 function PizzaCard() {
-  const [total, setTotal] = useState(0);
   const { pedidoLista, setPedidoLista } = useContext(PedidoContext);
   const navigate = useNavigate();
+
+  // 👇 Calculamos el total directamente desde pedidoLista
+  const total = pedidoLista.reduce((acc, pizza) => acc + pizza.subtotal, 0);
 
   const handleAgregar = (pizza, cantidad) => {
     const cantidadNum = Number(cantidad);
 
     if (!cantidadNum || cantidadNum <= 0) {
-      alert("Por favor, ingresá una cantidad válida.");
+      Swal.fire({
+        icon: 'warning',
+        title: 'Cantidad inválida',
+        text: 'Por favor, ingresá una cantidad válida.',
+        confirmButtonColor: '#f36f17',
+      });
       return;
     }
 
     const subtotal = pizza.precio * cantidadNum;
-    setTotal(prev => prev + subtotal);
 
     const pizzaConCantidad = {
       ...pizza,
@@ -29,18 +36,34 @@ function PizzaCard() {
 
     setPedidoLista(prev => [...prev, pizzaConCantidad]);
 
-    alert(`Agregaste ${cantidad} ${pizza.nombre} al carrito`);
-
-    // No redirigimos automáticamente, dejamos que el usuario decida
+    Swal.fire({
+      icon: 'success',
+      title: '¡Agregado!',
+      text: `Agregaste ${cantidad} ${pizza.nombre} al carrito`,
+      confirmButtonColor: '#50ad58',
+    });
   };
 
   const handleVaciarCarrito = () => {
-    const confirmar = window.confirm("¿Estás segura de que querés vaciar el carrito?");
-    if (confirmar) {
-      setPedidoLista([]);
-      setTotal(0);
-      alert("Carrito vaciado");
-    }
+    Swal.fire({
+      title: '¿Vaciar carrito?',
+      text: '¿Estás segura de que querés vaciar el carrito?',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#ff0800',
+      cancelButtonColor: '#999',
+      confirmButtonText: 'Sí, vaciar',
+      cancelButtonText: 'Cancelar'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        setPedidoLista([]);
+        Swal.fire({
+          icon: 'success',
+          title: 'Carrito vaciado',
+          confirmButtonColor: '#ff4213',
+        });
+      }
+    });
   };
 
   return (
@@ -54,36 +77,35 @@ function PizzaCard() {
           />
         ))}
       </div>
-<div className="total-compra">
-  <h2>Total de compra: ${total}</h2>
 
-  <div className="botones-acciones">
-    <button
-      onClick={handleVaciarCarrito}
-      disabled={pedidoLista.length === 0}
-      className="btn-vaciar"
-    >
-      Vaciar carrito
-    </button>
+      <div className="total-compra">
+        <h2>Total de compra: ${total}</h2>
 
-    <button
-      onClick={() => navigate('/pedido')}
-      disabled={pedidoLista.length === 0}
-      className="btn-confirmar"
-    >
-      Confirmar pedido
-    </button>
+        <div className="botones-acciones">
+          <button
+            onClick={handleVaciarCarrito}
+            disabled={pedidoLista.length === 0}
+            className="btn-vaciar"
+          >
+            Vaciar carrito
+          </button>
 
-    <button
-      onClick={() => navigate('/')}
-      className="btn-seguir"
-    >
-      Seguir comprando
-    </button>
-  </div>
-</div>
+          <button
+            onClick={() => navigate('/pedido')}
+            disabled={pedidoLista.length === 0}
+            className="btn-confirmar"
+          >
+            Confirmar pedido
+          </button>
 
-
+          <button
+            onClick={() => navigate('/')}
+            className="btn-seguir"
+          >
+            Seguir comprando
+          </button>
+        </div>
+      </div>
     </>
   );
 }

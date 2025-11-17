@@ -188,6 +188,49 @@ h2 {
     font-size: 1.2rem;
   }
 
+  /* === SweetAlert2 custom styles === */
+.swal2-popup {
+  background: rgba(255, 253, 253, 0.95); /* similar a tarjeta-pizza */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.swal2-title {
+  color: #110e0d;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.swal2-html-container {
+  color: #333;
+  font-size: 1rem;
+}
+
+.swal2-confirm {
+  background-color: #f36f17 !important; /* naranja confirmación */
+  color: white !important;
+  border-radius: 8px !important;
+  padding: 10px 20px !important;
+  font-weight: bold !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.swal2-cancel {
+  background-color: #999 !important;
+  color: white !important;
+  border-radius: 8px !important;
+  padding: 10px 20px !important;
+  font-weight: bold !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.swal2-confirm:hover,
+.swal2-cancel:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s ease-in-out;
+}
+
 
 @media (min-width: 1200px) {
   .pizza-contenedor {

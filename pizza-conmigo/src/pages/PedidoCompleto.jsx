@@ -1,6 +1,7 @@
 import { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PedidoContext } from '../context/PedidoContext';
+import Swal from 'sweetalert2';
 import '../assets/style/PedidoCompleto.css';
 
 function PedidoCompleto() {
@@ -15,7 +16,12 @@ function PedidoCompleto() {
 
   const confirmarPedido = async () => {
     if (!pago || !envio || !direccion) {
-      alert('Completá todos los campos');
+      Swal.fire({
+        icon: 'warning',
+        title: 'Campos incompletos',
+        text: 'Completá todos los campos antes de confirmar tu pedido',
+        confirmButtonColor: '#3085d6',
+      });
       return;
     }
 
@@ -32,6 +38,19 @@ function PedidoCompleto() {
     };
 
     console.log('📦 Pedido a enviar:', pedidoBase);
+    console.log('🧾 Carrito actual:', pedidoLista);
+
+    const pizzasSinId = pedidoLista.filter(p => !p.id);
+    if (pizzasSinId.length > 0) {
+      console.error("❌ Hay pizzas sin id en el carrito:", pizzasSinId);
+      Swal.fire({
+        icon: 'error',
+        title: 'Error en el carrito',
+        text: 'Alguna pizza no tiene un ID válido. Revisá la carga de pizzas personalizadas.',
+        confirmButtonColor: '#d33',
+      });
+      return;
+    }
 
     try {
       const resPedido = await fetch('http://localhost:3000/pedidos', {
@@ -51,10 +70,18 @@ function PedidoCompleto() {
           id_pedido: pedidoId,
           id_pizza: pizza.id,
           cantidad: pizza.cantidad,
-          subtotal: pizza.subtotal
+          subtotal: pizza.subtotal,
+          pizza: { // 👈 añadimos el objeto pizza completo
+            id: pizza.id,
+            nombre: pizza.nombre,
+            precio: pizza.precio,
+            masa: pizza.masa || null,
+            salsa: pizza.salsa || null,
+            ingredientes: pizza.toppings || []
+          }
         };
 
-        console.log('🧾 Enviando detalle:', detalle);
+        console.log('➡️ Enviando detalle:', detalle);
 
         const resDetalle = await fetch('http://localhost:3000/detalle-pedido', {
           method: 'POST',
@@ -71,9 +98,22 @@ function PedidoCompleto() {
       setPedido(pedidoBase);
       setPedidoLista([]);
       setPedidoEnviado(true);
+
+      Swal.fire({
+        icon: 'success',
+        title: '¡Pedido confirmado!',
+        text: 'Tu pedido está en preparación 🍕',
+        confirmButtonColor: '#3085d6',
+      });
+
     } catch (error) {
       console.error('🚨 Error en confirmarPedido:', error);
-      alert('Hubo un problema al confirmar el pedido');
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'Hubo un problema al confirmar el pedido',
+        confirmButtonColor: '#d33',
+      });
     }
   };
 
@@ -102,15 +142,16 @@ function PedidoCompleto() {
                   {pedidoLista.map((pizza, index) => (
                     <li key={index}>
                       <strong>{pizza.nombre}</strong> - ${pizza.precio} x {pizza.cantidad} = ${pizza.subtotal}<br />
-                      <span>Masa:</span> {pizza.masa}<br />
-                      <span>Salsa:</span> {pizza.salsa}<br />
-                      <span>Toppings:</span> {pizza.toppings?.join(', ')}
+                      {pizza.masa && <span>Masa: {pizza.masa}<br /></span>}
+                      {pizza.salsa && <span>Salsa: {pizza.salsa}<br /></span>}
+                      {pizza.toppings && <span>Toppings: {pizza.toppings.join(', ')}<br /></span>}
                     </li>
                   ))}
                 </ul>
 
                 <p className="precio">💰 Total: ${totalFinal}</p>
 
+                {/* Campos de dirección, pago y envío */}
                 <section>
                   <h3>📍 Dirección de envío</h3>
                   <input

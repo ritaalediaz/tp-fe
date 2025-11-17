@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
+import Swal from 'sweetalert2';
 import '../assets/style/contacto.css';
 
 function Contact() {
@@ -11,7 +12,7 @@ function Contact() {
     comentario: ''
   });
 
-  const [enviado, setEnviado] = useState(false);
+  const [, setEnviado] = useState(false);
   const [errores, setErrores] = useState({});
 
   const handleChange = (e) => {
@@ -46,6 +47,13 @@ function Contact() {
     if (Object.keys(erroresValidados).length > 0) {
       setErrores(erroresValidados);
       setEnviado(false);
+
+      Swal.fire({
+        icon: 'error',
+        title: 'Oops...',
+        text: 'Por favor corrige los errores antes de enviar.'
+      });
+
       return;
     }
 
@@ -71,10 +79,20 @@ function Contact() {
         email: '',
         comentario: ''
       });
+
+      Swal.fire({
+        icon: 'success',
+        title: '¡Mensaje enviado!',
+        text: 'Gracias por tu consulta, te responderemos muy pronto 🍕'
+      });
     })
     .catch((error) => {
       console.error('❌ Error al enviar consulta:', error);
-      alert('Hubo un problema al enviar tu consulta');
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'Hubo un problema al enviar tu consulta. Intenta nuevamente.'
+      });
     });
   };
 
@@ -84,6 +102,7 @@ function Contact() {
         <h2 id="titulo"><span>Dejános tu Comentario...</span></h2>
 
         <form onSubmit={handleSubmit} noValidate>
+          {/* Inputs y validaciones */}
           <div className="form-group">
             <label htmlFor="nombre">Nombre:</label>
             <input
@@ -166,7 +185,6 @@ function Contact() {
           </div>
 
           <button type="submit" className="btn-enviar">Enviar</button>
-          {enviado && <p className="mensaje-exito">¡Gracias por tu mensaje! Te vamos a responder muy pronto 🍕</p>}
         </form>
       </div>
     </div>
