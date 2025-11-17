@@ -1,6 +1,5 @@
-import { createContext, useState } from 'react';
-
-export const PedidoContext = createContext();
+import { useState } from 'react';
+import { PedidoContext } from './PedidoContextValue';
 
 export function PedidoProvider({ children }) {
   const [pedido, setPedido] = useState(null);

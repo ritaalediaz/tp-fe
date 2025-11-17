@@ -2,6 +2,7 @@ import { useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ingredientes } from '../data/ingredientes';
 import { PedidoContext } from '../context/PedidoContext';
+import Swal from 'sweetalert2'; // 👈 importamos SweetAlert2
 import '../assets/style/PersonalizarPizza.css';
 
 function PersonalizarPizza() {
@@ -27,7 +28,11 @@ function PersonalizarPizza() {
 
   const handleAgregar = async () => {
     if (!nombrePizza || !masa || !salsa) {
-      alert('Completá el nombre, masa y salsa');
+      Swal.fire({
+        icon: 'warning',
+        title: 'Campos incompletos',
+        text: 'Completá el nombre, masa y salsa',
+      });
       return;
     }
 
@@ -59,11 +64,23 @@ function PersonalizarPizza() {
       };
 
       setPedidoLista(prev => [...prev, pizzaConCarrito]);
-      alert(`Agregaste "${pizzaGuardada.nombre}" al carrito por $${pizzaGuardada.precio}`);
-      navigate('/pedido');
+
+      Swal.fire({
+        icon: 'success',
+        title: 'Pizza agregada',
+        text: `Agregaste "${pizzaGuardada.nombre}" al carrito por $${pizzaGuardada.precio}`,
+        confirmButtonText: 'Ir al pedido'
+      }).then(() => {
+        navigate('/pedido');
+      });
+
     } catch (error) {
       console.error('🚨 Error al guardar pizza personalizada:', error);
-      alert('No se pudo guardar la pizza personalizada');
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'No se pudo guardar la pizza personalizada',
+      });
     }
   };
 

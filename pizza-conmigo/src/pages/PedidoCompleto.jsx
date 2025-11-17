@@ -1,21 +1,25 @@
 import { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PedidoContext } from '../context/PedidoContext';
+import Swal from 'sweetalert2';
 import '../assets/style/PedidoCompleto.css';
 
 function PedidoCompleto() {
   const { pedidoLista, setPedidoLista, setPedido } = useContext(PedidoContext);
   const [pago, setPago] = useState('');
   const [envio, setEnvio] = useState('');
-  const [direccion, setDireccion] = useState('');
   const [pedidoEnviado, setPedidoEnviado] = useState(false);
   const navigate = useNavigate();
 
   const totalFinal = pedidoLista.reduce((acc, pizza) => acc + pizza.subtotal, 0);
 
   const confirmarPedido = async () => {
-    if (!pago || !envio || !direccion) {
-      alert('Completá todos los campos');
+    if (!pago || !envio) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Campos incompletos',
+        text: 'Por favor, completá medio de pago y forma de envío',
+      });
       return;
     }
 
@@ -23,15 +27,13 @@ function PedidoCompleto() {
 
     const pedidoBase = {
       monto: totalFinal,
-      direccion_envio: direccion,
       cantidad: pedidoLista.length,
       fecha: new Date(),
       nombre_usuario,
       forma_envio: envio,
-      medio_pago: pago
+      medio_pago: pago,
+      direccion_envio: "" // agregado vacío para que el backend no rompa
     };
-
-    console.log('📦 Pedido a enviar:', pedidoBase);
 
     try {
       const resPedido = await fetch('http://localhost:3000/pedidos', {
@@ -44,8 +46,6 @@ function PedidoCompleto() {
       const pedidoCreado = await resPedido.json();
       const pedidoId = pedidoCreado.id;
 
-      console.log('✅ Pedido creado con ID:', pedidoId);
-
       for (const pizza of pedidoLista) {
         const detalle = {
           id_pedido: pedidoId,
@@ -54,26 +54,35 @@ function PedidoCompleto() {
           subtotal: pizza.subtotal
         };
 
-        console.log('🧾 Enviando detalle:', detalle);
-
         const resDetalle = await fetch('http://localhost:3000/detalle-pedido', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(detalle)
         });
 
-        if (!resDetalle.ok) {
-          console.error('❌ Error al guardar detalle:', await resDetalle.text());
-          throw new Error('Error al guardar detalle');
-        }
+        if (!resDetalle.ok) throw new Error('Error al guardar detalle');
       }
 
       setPedido(pedidoBase);
       setPedidoLista([]);
       setPedidoEnviado(true);
+
+      Swal.fire({
+        icon: 'success',
+        title: '¡Pedido confirmado!',
+        text: 'Tu pedido está en preparación 🍕',
+        confirmButtonText: 'Volver al inicio'
+      }).then(() => {
+        navigate('/');
+      });
+
     } catch (error) {
       console.error('🚨 Error en confirmarPedido:', error);
-      alert('Hubo un problema al confirmar el pedido');
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'Hubo un problema al confirmar el pedido',
+      });
     }
   };
 
@@ -84,9 +93,8 @@ function PedidoCompleto() {
           <>
             <h2>🎉 ¡Pedido confirmado!</h2>
             <p>Has elegido pagar con <strong>{pago}</strong> y recibir tu pedido por <strong>{envio}</strong>.</p>
-            <p>Dirección: <strong>{direccion}</strong></p>
             <p>Gracias por tu compra. Tu pedido está en preparación 🍕</p>
-            <button className="btn-agregar" onClick={() => navigate('/home')}>
+            <button className="btn-agregar" onClick={() => navigate('/')}>
               Volver al inicio
             </button>
           </>
@@ -110,16 +118,6 @@ function PedidoCompleto() {
                 </ul>
 
                 <p className="precio">💰 Total: ${totalFinal}</p>
-
-                <section>
-                  <h3>📍 Dirección de envío</h3>
-                  <input
-                    type="text"
-                    placeholder="Ej: Av. Siempre Viva 123"
-                    value={direccion}
-                    onChange={(e) => setDireccion(e.target.value)}
-                  />
-                </section>
 
                 <section>
                   <h3>💳 Medio de pago</h3>

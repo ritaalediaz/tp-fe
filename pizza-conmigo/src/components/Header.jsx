@@ -20,8 +20,8 @@ function Header() {
 
           {/* Menú izquierdo */}
           <ul className={`menu-izquierda ${menuOpen ? "open" : ""}`}>
+            {/* 👇 Solo un link a la página unificada */}
             <li><Link to="/iniciar-sesion">Iniciar sesión</Link></li>
-            <li><Link to="/registro">Registrarse</Link></li>
           </ul>
 
           {/* Menú derecho */}
