@@ -2,6 +2,7 @@ import { useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ingredientes } from '../data/ingredientes';
 import { PedidoContext } from '../context/PedidoContext';
+import Swal from 'sweetalert2'; // 👈 importamos SweetAlert2
 import '../assets/style/PersonalizarPizza.css';
 
 function PersonalizarPizza() {
@@ -25,9 +26,13 @@ function PersonalizarPizza() {
     (salsa?.precio || 0) +
     toppings.reduce((acc, i) => acc + i.precio, 0);
 
-  const handleAgregar = () => {
+  const handleAgregar = async () => {
     if (!nombrePizza || !masa || !salsa) {
-      alert('Completá el nombre, masa y salsa');
+      Swal.fire({
+        icon: 'warning',
+        title: 'Campos incompletos',
+        text: 'Completá el nombre, masa y salsa',
+      });
       return;
     }
 
@@ -35,15 +40,48 @@ function PersonalizarPizza() {
       nombre: nombrePizza,
       masa: masa.nombre,
       salsa: salsa.nombre,
-      toppings: toppings.map(i => i.nombre),
-      precio: total,
-      cantidad: 1,
-      subtotal: total
+      ingredientes: toppings.map(i => i.nombre),
+      precio: total
     };
 
-    setPedidoLista(prev => [...prev, pizzaPersonalizada]);
-    alert(`Agregaste "${nombrePizza}" al carrito por $${total}`);
-    navigate('/pedido');
+    try {
+      const res = await fetch('http://localhost:3000/personalizar-pizzas', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(pizzaPersonalizada)
+      });
+
+      if (!res.ok) {
+        throw new Error('Error al guardar la pizza');
+      }
+
+      const pizzaGuardada = await res.json();
+
+      const pizzaConCarrito = {
+        ...pizzaGuardada,
+        cantidad: 1,
+        subtotal: pizzaGuardada.precio
+      };
+
+      setPedidoLista(prev => [...prev, pizzaConCarrito]);
+
+      Swal.fire({
+        icon: 'success',
+        title: 'Pizza agregada',
+        text: `Agregaste "${pizzaGuardada.nombre}" al carrito por $${pizzaGuardada.precio}`,
+        confirmButtonText: 'Ir al pedido'
+      }).then(() => {
+        navigate('/pedido');
+      });
+
+    } catch (error) {
+      console.error('🚨 Error al guardar pizza personalizada:', error);
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'No se pudo guardar la pizza personalizada',
+      });
+    }
   };
 
   return (
