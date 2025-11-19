@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import emailjs from '@emailjs/browser';
+import Swal from 'sweetalert2'; // 👈 importamos SweetAlert2
 import '../assets/style/contacto.css';
 
 function Contact() {
@@ -10,7 +12,6 @@ function Contact() {
     comentario: ''
   });
 
-  const [enviado, setEnviado] = useState(false);
   const [errores, setErrores] = useState({});
 
   const handleChange = (e) => {
@@ -44,18 +45,50 @@ function Contact() {
 
     if (Object.keys(erroresValidados).length > 0) {
       setErrores(erroresValidados);
-      setEnviado(false);
+      Swal.fire({
+        icon: 'warning',
+        title: 'Campos incompletos',
+        text: 'Por favor, revisá los errores antes de enviar.',
+      });
       return;
     }
 
-    console.log('Formulario enviado:', formData);
-    setEnviado(true);
-    setFormData({
-      nombre: '',
-      apellido: '',
-      telefono: '',
-      email: '',
-      comentario: ''
+    // Enviar con EmailJS
+    emailjs.send(
+      'service_t4yey3v',         // Tu Service ID
+      'template_g5z927s',        // Tu Template ID
+      {
+        nombre: formData.nombre,
+        apellido: formData.apellido,
+        telefono: formData.telefono,
+        email: formData.email,
+        comentario: formData.comentario
+      },
+      'yOGfGlzhWIi4o2aLD'         // Tu Public Key
+    )
+    .then(() => {
+      Swal.fire({
+        icon: 'success',
+        title: '¡Mensaje enviado!',
+        text: 'Gracias por tu mensaje, te vamos a responder muy pronto 🍕',
+        timer: 2000,
+        showConfirmButton: false
+      });
+      setFormData({
+        nombre: '',
+        apellido: '',
+        telefono: '',
+        email: '',
+        comentario: ''
+      });
+    })
+    .catch((error) => {
+      console.error('❌ Error al enviar consulta:', error);
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'Hubo un problema al enviar tu consulta. Intentalo de nuevo más tarde.',
+      });
     });
   };
 
@@ -147,7 +180,6 @@ function Contact() {
           </div>
 
           <button type="submit" className="btn-enviar">Enviar</button>
-          {enviado && <p className="mensaje-exito">¡Tu mensaje fue enviado correctamente!</p>}
         </form>
       </div>
     </div>
@@ -155,4 +187,3 @@ function Contact() {
 }
 
 export default Contact;
-

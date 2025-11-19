@@ -1,23 +1,36 @@
-import { useState } from 'react';
+import React, { useState } from "react";
 
-//PizzaCardItem: representa una sola tarjeta de pizza
-function PizzaCardItem({ pizza, onAgregar }) { 
+function PizzaCardItem({ pizza, onAgregar }) {
   const [cantidad, setCantidad] = useState(0);
 
-  const handleClick = () => {//Se ejecuta cuando el usuario hace clic en “Agregar al carrito”.
+  const handleChange = (e) => {
+    setCantidad(Number(e.target.value));
+  };
+
+  const handleClick = () => {
     if (cantidad > 0) {
       onAgregar(pizza, cantidad);
-      setCantidad(0); // opcional: reinicia el input
+      setCantidad(0);
     } else {
-      alert('Seleccioná una cantidad válida');
+      alert("Seleccioná una cantidad válida");
     }
   };
 
   return (
     <div className="tarjeta-pizza">
-      <img src={pizza.imagen} alt={`Pizza ${pizza.nombre}`} />
-      <h3>{pizza.nombre}</h3>
-      <p className="precio">${pizza.precio}</p>
+      {/* 🖼️ Imagen de la pizza */}
+      <div className="imagen-contenedor">
+        <img
+          src={pizza.imagen || "/imagenes/default.png"}
+          alt={pizza.nombre || "Pizza genérica"}
+          className="pizza-imagen"
+        />
+      </div>
+
+      <h3>{pizza.nombre || "Sin nombre"}</h3>
+      <p>{pizza.descripcion || "Sin descripción"}</p>
+      <p className="precio">Precio: ${pizza.precio || "?"}</p>
+
       <div className="cantidad">
         <label htmlFor={`cant-${pizza.id}`}>Cantidad:</label>
         <input
@@ -25,10 +38,11 @@ function PizzaCardItem({ pizza, onAgregar }) {
           id={`cant-${pizza.id}`}
           min="1"
           value={cantidad}
-          onChange={(e) => setCantidad(Number(e.target.value))}
+          onChange={handleChange}
         />
       </div>
-      <button className="btn-agregar" onClick={handleClick}>
+
+      <button onClick={handleClick} className="btn-agregar">
         Agregar al carrito
       </button>
     </div>

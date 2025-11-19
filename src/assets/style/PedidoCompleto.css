@@ -1,9 +1,14 @@
 .pizza-contenedor {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); 
+  gap: 2.5rem; /* Espacio entre las cards */
   padding: 2rem;
+  margin-right: 1500px;
+  max-width: 900px; /* Ajusta según tu diseño */
 }
 
 .tarjeta-pizza {
-  background: #fff;
+  background: #fcf2cd;;
   border-radius: 8px;
   padding: 1.5rem;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
@@ -16,4 +21,34 @@
   border: none;
   border-radius: 5px;
   cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+  .pizza-contenedor {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .pizza-contenedor {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .pizza-contenedor {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .pizza-contenedor {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .btn-agregar {
+    width: 100%;
+    text-align: center;
+  }
 }

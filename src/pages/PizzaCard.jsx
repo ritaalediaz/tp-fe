@@ -1,20 +1,37 @@
-import { useState, useContext } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { pizzas } from '../data/pizzas';
+import axios from 'axios';
 import PizzaCardItem from '../components/PizzaCardItem';
 import { PedidoContext } from '../context/PedidoContext';
+import Swal from 'sweetalert2'; // 👈 importamos SweetAlert2
 import '../assets/style/PizzaCard.css';
 
 function PizzaCard() {
   const [total, setTotal] = useState(0);
+  const [pizzas, setPizzas] = useState([]); // ahora vienen del BE
   const { pedidoLista, setPedidoLista } = useContext(PedidoContext);
   const navigate = useNavigate();
+
+  // 🔗 Traer pizzas del backend
+  useEffect(() => {
+    axios.get("http://localhost:3000/pizzas") // endpoint de Juan
+      .then((res) => {
+        setPizzas(res.data);
+      })
+      .catch((err) => {
+        console.error("Error al cargar pizzas:", err);
+      });
+  }, []);
 
   const handleAgregar = (pizza, cantidad) => {
     const cantidadNum = Number(cantidad);
 
     if (!cantidadNum || cantidadNum <= 0) {
-      alert("Por favor, ingresá una cantidad válida.");
+      Swal.fire({
+        icon: 'warning',
+        title: 'Cantidad inválida',
+        text: 'Por favor, ingresá una cantidad válida.',
+      });
       return;
     }
 
@@ -29,18 +46,37 @@ function PizzaCard() {
 
     setPedidoLista(prev => [...prev, pizzaConCantidad]);
 
-    alert(`Agregaste ${cantidad} ${pizza.nombre} al carrito`);
-
-    // No redirigimos automáticamente, dejamos que el usuario decida
+    Swal.fire({
+      icon: 'success',
+      title: 'Pizza agregada',
+      text: `Agregaste ${cantidad} ${pizza.nombre} al carrito 🍕`,
+      timer: 1500,
+      showConfirmButton: false
+    });
   };
 
   const handleVaciarCarrito = () => {
-    const confirmar = window.confirm("¿Estás segura de que querés vaciar el carrito?");
-    if (confirmar) {
-      setPedidoLista([]);
-      setTotal(0);
-      alert("Carrito vaciado");
-    }
+    Swal.fire({
+      title: '¿Estás segura?',
+      text: "Se vaciará todo el carrito",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'Sí, vaciar',
+      cancelButtonText: 'Cancelar'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        setPedidoLista([]);
+        setTotal(0);
+        Swal.fire({
+          icon: 'success',
+          title: 'Carrito vaciado',
+          timer: 1200,
+          showConfirmButton: false
+        });
+      }
+    });
   };
 
   return (
@@ -58,28 +94,30 @@ function PizzaCard() {
       <div className="total-compra">
         <h2>Total de compra: ${total}</h2>
 
-        <button
-          onClick={handleVaciarCarrito}
-          disabled={pedidoLista.length === 0}
-          className="btn-vaciar"
-        >
-          Vaciar carrito
-        </button>
+        <div className="botones-acciones">
+          <button
+            onClick={handleVaciarCarrito}
+            disabled={pedidoLista.length === 0}
+            className="btn-vaciar"
+          >
+            Vaciar carrito
+          </button>
 
-        <button
-          onClick={() => navigate('/pedido')}
-          disabled={pedidoLista.length === 0}
-          className="btn-confirmar"
-        >
-          Confirmar pedido
-        </button>
+          <button
+            onClick={() => navigate('/pedido')}
+            disabled={pedidoLista.length === 0}
+            className="btn-confirmar"
+          >
+            Confirmar pedido
+          </button>
 
-        <button
-          onClick={() => navigate('/')}
-          className="btn-seguir"
-        >
-          Seguir comprando
-        </button>
+          <button
+            onClick={() => navigate('/')}
+            className="btn-seguir"
+          >
+            Seguir comprando
+          </button>
+        </div>
       </div>
     </>
   );

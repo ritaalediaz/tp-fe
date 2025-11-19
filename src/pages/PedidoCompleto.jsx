@@ -1,54 +1,88 @@
-import { useContext, useState } from 'react'; //useContext: para acceder al carrito (pedidoLista) y funciones del contexto //useState: para manejar los estados locales como pago, envio, y si el pedido fue enviado
-import { useNavigate } from 'react-router-dom';//useNavigate: para redirigir al usuario después de confirmar
-import { PedidoContext } from '../context/PedidoContext'; //PedidoContext: tu contexto global donde guardás el pedido
+import { useContext, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { PedidoContext } from '../context/PedidoContext';
+import Swal from 'sweetalert2';
 import '../assets/style/PedidoCompleto.css';
 
 function PedidoCompleto() {
-  const { pedidoLista, setPedidoLista, setPedido } = useContext(PedidoContext); //pedidoLista: array de pizzas que el usuario agregó //setPedidoLista: para vaciar el carrito después de confirmar //setPedido: guarda el pedido completo en el contexto
-  const [pago, setPago] = useState(''); //pago y envio: lo que el usuario elige
+  const { pedidoLista, setPedidoLista, setPedido } = useContext(PedidoContext);
+  const [pago, setPago] = useState('');
   const [envio, setEnvio] = useState('');
-  const [pedidoEnviado, setPedidoEnviado] = useState(false); //pedidoEnviado: para mostrar el mensaje final
-  const navigate = useNavigate();//navigate: para volver al inicio
+  const [pedidoEnviado, setPedidoEnviado] = useState(false);
+  const navigate = useNavigate();
 
   const totalFinal = pedidoLista.reduce((acc, pizza) => acc + pizza.subtotal, 0);
-  //Suma todos los subtotales de las pizzas para mostrar el total final.
 
   const confirmarPedido = async () => {
     if (!pago || !envio) {
-      alert('Seleccioná medio de pago y forma de envío');
+      Swal.fire({
+        icon: 'warning',
+        title: 'Campos incompletos',
+        text: 'Por favor, completá medio de pago y forma de envío',
+      });
       return;
     }
-//Verifica que el usuario haya elegido pago y envío
- //Crea un objeto pedidoCompleto con todos los datos
-//Lo envía al backend con fetch
-//Si todo sale bien:
-//Guarda el pedido en el contexto
-//Vacía el carrito
-//Muestra el mensaje de éxito
 
-    const pedidoCompleto = {
-      pizzas: pedidoLista,
-      pago,
-      envio,
-      total: totalFinal
+    const nombre_usuario = 'rita123'; // Reemplazalo si lo tenés en contexto
+
+    const pedidoBase = {
+      monto: totalFinal,
+      cantidad: pedidoLista.length,
+      fecha: new Date(),
+      nombre_usuario,
+      forma_envio: envio,
+      medio_pago: pago,
+      direccion_envio: "" // agregado vacío para que el backend no rompa
     };
 
     try {
-      const response = await fetch('http://localhost:5173/pedidos', {
+      const resPedido = await fetch('http://localhost:3000/pedidos', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(pedidoCompleto)
+        body: JSON.stringify(pedidoBase)
       });
 
-      if (!response.ok) throw new Error('Error al enviar el pedido');
+      if (!resPedido.ok) throw new Error('Error al crear el pedido');
+      const pedidoCreado = await resPedido.json();
+      const pedidoId = pedidoCreado.id;
 
-      await response.json();
-      setPedido(pedidoCompleto);
+      for (const pizza of pedidoLista) {
+        const detalle = {
+          id_pedido: pedidoId,
+          id_pizza: pizza.id,
+          cantidad: pizza.cantidad,
+          subtotal: pizza.subtotal
+        };
+
+        const resDetalle = await fetch('http://localhost:3000/detalle-pedido', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(detalle)
+        });
+
+        if (!resDetalle.ok) throw new Error('Error al guardar detalle');
+      }
+
+      setPedido(pedidoBase);
       setPedidoLista([]);
       setPedidoEnviado(true);
+
+      Swal.fire({
+        icon: 'success',
+        title: '¡Pedido confirmado!',
+        text: 'Tu pedido está en preparación 🍕',
+        confirmButtonText: 'Volver al inicio'
+      }).then(() => {
+        navigate('/');
+      });
+
     } catch (error) {
-      console.error(error);
-      alert('Hubo un problema al confirmar el pedido');
+      console.error('🚨 Error en confirmarPedido:', error);
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'Hubo un problema al confirmar el pedido',
+      });
     }
   };
 
@@ -60,7 +94,7 @@ function PedidoCompleto() {
             <h2>🎉 ¡Pedido confirmado!</h2>
             <p>Has elegido pagar con <strong>{pago}</strong> y recibir tu pedido por <strong>{envio}</strong>.</p>
             <p>Gracias por tu compra. Tu pedido está en preparación 🍕</p>
-            <button className="btn-agregar" onClick={() => navigate('/home')}>
+            <button className="btn-agregar" onClick={() => navigate('/')}>
               Volver al inicio
             </button>
           </>
