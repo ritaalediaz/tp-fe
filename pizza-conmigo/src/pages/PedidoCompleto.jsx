@@ -36,6 +36,7 @@ function PedidoCompleto() {
     };
 
     try {
+      // Crear pedido
       const resPedido = await fetch('http://localhost:3000/pedidos', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -46,13 +47,16 @@ function PedidoCompleto() {
       const pedidoCreado = await resPedido.json();
       const pedidoId = pedidoCreado.id;
 
+      // Crear detalle por cada pizza
       for (const pizza of pedidoLista) {
         const detalle = {
-          id_pedido: pedidoId,
-          id_pizza: pizza.id,
-          cantidad: pizza.cantidad,
-          subtotal: pizza.subtotal
+          pedidoId: pedidoId,            // nombre correcto
+          pizzaId: pizza.id,             // para tradicionales
+          // pizzaPersonalizadaId: pizza.id, // usar este si es personalizada
+          cantidad: pizza.cantidad
         };
+
+        console.log("📦 Detalle a enviar:", detalle);
 
         const resDetalle = await fetch('http://localhost:3000/detalle-pedido', {
           method: 'POST',

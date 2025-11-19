@@ -71,7 +71,7 @@ function PizzaCard() {
         setTotal(0);
         Swal.fire({
           icon: 'success',
-          title: 'Carrito vaciado',
+          title: 'Carrito vacio',
           timer: 1200,
           showConfirmButton: false
         });
