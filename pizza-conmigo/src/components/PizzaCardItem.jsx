@@ -1,29 +1,42 @@
 import { useState } from 'react';
 import Swal from 'sweetalert2'; // 👈 importamos SweetAlert2
 
-// PizzaCardItem: representa una sola tarjeta de pizza
-function PizzaCardItem({ pizza, onAgregar }) { 
+function PizzaCardItem({ pizza, onAgregar }) {
   const [cantidad, setCantidad] = useState(0);
+
+  const handleChange = (e) => {
+    setCantidad(Number(e.target.value));
+  };
 
   const handleClick = () => {
     if (cantidad > 0) {
       onAgregar(pizza, cantidad);
-      setCantidad(0); // opcional: reinicia el input
+      setCantidad(0);
     } else {
       Swal.fire({
         icon: 'warning',
         title: 'Cantidad inválida',
-        text: 'Seleccioná una cantidad válida antes de agregar al carrito',
-        confirmButtonColor: '#f36f17', // mismo estilo que tus botones
+        text: 'Seleccioná una cantidad válida',
       });
     }
   };
 
   return (
     <div className="tarjeta-pizza">
-      <img src={pizza.imagen} alt={`Pizza ${pizza.nombre}`} className="pizza-imagen" />
-      <h3>{pizza.nombre}</h3>
-      <p className="precio">${pizza.precio}</p>
+      {/* 🖼️ Imagen de la pizza */}
+      <div className="imagen-contenedor">
+        <img
+          src={pizza.imagen || "/imagenes/default.png"}
+          alt={pizza.nombre || "Pizza genérica"}
+          className="pizza-imagen"
+        />
+      </div>
+
+      <h3>{pizza.nombre || "Sin nombre"}</h3>
+      {/* ❌ Eliminamos la descripción */}
+      
+      <p className="precio">Precio: ${pizza.precio || "?"}</p>
+
       <div className="cantidad">
         <label htmlFor={`cant-${pizza.id}`}>Cantidad:</label>
         <input
@@ -31,10 +44,11 @@ function PizzaCardItem({ pizza, onAgregar }) {
           id={`cant-${pizza.id}`}
           min="1"
           value={cantidad}
-          onChange={(e) => setCantidad(Number(e.target.value))}
+          onChange={handleChange}
         />
       </div>
-      <button className="btn-agregar" onClick={handleClick}>
+
+      <button onClick={handleClick} className="btn-agregar">
         Agregar al carrito
       </button>
     </div>

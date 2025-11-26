@@ -2,73 +2,52 @@
 .texto {
   color: #fff;
   overflow: hidden;
-  margin: 20px auto;
-  max-width: 800px;
+  max-width: 900px;
   width: 100%;
   padding: 20px;
-  width: 100%;
-  max-width: 900px;
-  margin-right: 70px; 
   position: relative;
   z-index: 1;
-
+  font-size: 1.2rem; /* base más pequeña para móviles */
 }
 
 /* Alineación del contenido */
 .texto-grid {
   display: flex;
-  
- 
+  flex-direction: column; /* en móviles columna */
+  gap: 20px;
 }
 
-/* Imagen oculta */
+/* Imagen oculta en móviles */
 .texto-image {
   display: none;
-  
 }
-
 
 /* Título */
 .texto-contenido h1 {
-  font-size: 3.5rem;
-  margin-bottom: 60px;
+  font-size: 2rem; /* más chico en móviles */
+  margin-bottom: 30px;
   position: relative;
   overflow: hidden;
   color: #fff;
-  transform: translateY(45px);
-  text-shadow: 5px 5px 10px rgba(0,0,0,0.6);
-  
-}
-.texto-contenido h1::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
-  animation: shine 2s infinite;
+  transform: translateY(30px);
+  text-shadow: 3px 3px 8px rgba(0,0,0,0.6);
 }
 
-@keyframes shine {
-  to {
-    left: 100%;
-  }
-}
 /* Párrafo */
 .texto-contenido p {
-  line-height: 1.6;
-  font-size: 1.5rem;
-  margin-bottom: 20px;
+  line-height: 1.5;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
   text-align: justify;
-  transform: translateY(40px);
+  transform: translateY(20px);
   opacity: 0;
   animation: aparecerTexto 1.5s ease-out 0.5s forwards;
 }
+
 /* Animación de entrada */
 @keyframes aparecerTexto {
   from {
-    transform: translateY(40px);
+    transform: translateY(20px);
     opacity: 0;
   }
   to {
@@ -77,65 +56,73 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 991px)
- {
-  .texto-grid {
-    justify-content: center;
-    text-align: center;
+/* 📲 Tablets (>=768px) */
+@media (min-width: 768px) {
+  .texto {
+    font-size: 1.4rem;
+    padding: 30px;
   }
 
-  .texto-contenido {
-    margin: 0 auto;
-    text-align: center;
+  .texto-grid {
+    flex-direction: row; /* texto e imagen lado a lado */
+    align-items: center;
+  }
+
+  .texto-image {
+    display: block; /* mostrar imagen en tablets */
+    max-width: 300px;
+    margin-left: 20px;
   }
 
   .texto-contenido h1 {
-    font-size: 2rem;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
   }
 
   .texto-contenido p {
-    font-size: 1rem;
+    font-size: 1.3rem;
   }
 }
 
-@media (min-width: 1200px) and (max-width: 1599px)
- {
-  .texto-grid {
-    justify-content: center;
-    text-align: center;
+/* 💻 Desktop estándar (>=1200px) */
+@media (min-width: 1200px) {
+  .texto {
+    max-width: 1000px;
+    font-size: 1.5rem;
+    padding: 40px;
   }
 
-  .texto-contenido {
-    margin: 0 auto;
-    text-align: center;
+  .texto-image {
+    max-width: 400px;
   }
 
   .texto-contenido h1 {
-    font-size: 2rem;
+    font-size: 3rem;
+    margin-bottom: 60px;
   }
 
   .texto-contenido p {
-    font-size: 1rem;
+    font-size: 1.4rem;
   }
 }
 
-@media (min-width: 1600px) and (max-width: 1999px)
- {
-  .texto-grid {
-    justify-content: center;
-    text-align: center;
+/* 🖥️ Pantallas grandes (>=1600px) */
+@media (min-width: 1600px) {
+  .texto {
+    max-width: 1200px;
+    font-size: 1.6rem;
+    padding: 50px;
   }
 
-  .texto-contenido {
-    margin: 0 auto;
-    text-align: center;
+  .texto-image {
+    max-width: 500px;
   }
 
   .texto-contenido h1 {
-    font-size: 2rem;
+    font-size: 3.5rem;
   }
 
   .texto-contenido p {
-    font-size: 1rem;
+    font-size: 1.5rem;
   }
 }

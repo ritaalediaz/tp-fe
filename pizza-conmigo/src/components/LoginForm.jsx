@@ -2,23 +2,39 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '../assets/style/Registro.css';
+import Swal from 'sweetalert2';
 
 function LoginForm() {
-  const [usuario, setUsuario] = useState('');
+  const [email, setEmail] = useState('');
   const [clave, setClave] = useState('');
   const navigate = useNavigate();
 
-  const iniciarSesion = () => {
-    const usuarios = JSON.parse(localStorage.getItem('usuarios')) || [];
-    const existe = usuarios.find(u => u.usuario === usuario.trim() && u.clave === clave);
+  const iniciarSesion = async () => {
+    try {
+      const response = await fetch('http://localhost:3000/clientes/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nombre_usuario: email.trim().toLowerCase(), // usamos el email como nombre_usuario
+          contraseña: clave
+        })
+      });
 
-    if (existe) {
-      alert('Inicio de sesión correcto');
-      setTimeout(() => {
-        navigate('/');
-      }, 1000);
-    } else {
-      alert('Usuario o clave incorrectos');
+      const data = await response.json();
+
+      if (response.ok) {
+        localStorage.setItem('cliente', JSON.stringify(data.cliente));
+
+        Swal.fire('Inicio de sesión correcto', 'Bienvenido a Pizza Conmigo 🍕', 'success');
+        setTimeout(() => {
+          navigate('/');
+        }, 1500);
+      } else {
+        Swal.fire('Error', data.message || 'Usuario o clave incorrectos', 'error');
+      }
+    } catch (error) {
+      console.error(error);
+      Swal.fire('Error', 'No se pudo conectar al servidor', 'error');
     }
   };
 
@@ -27,10 +43,10 @@ function LoginForm() {
       <div className="formulario">
         <h3>Iniciar sesión</h3>
         <input
-          type="text"
-          placeholder="Usuario"
-          value={usuario}
-          onChange={(e) => setUsuario(e.target.value)}
+          type="email"
+          placeholder="Correo electrónico"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           className="form-control mb-2"
         />
         <input
