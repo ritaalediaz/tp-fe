@@ -2,11 +2,7 @@ import { useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ingredientes } from '../data/ingredientes';
 import { PedidoContext } from '../context/PedidoContext';
-<<<<<<< HEAD:src/pages/PersonalizarPizza.jsx
-import Swal from 'sweetalert2'; // 👈 importamos SweetAlert2
-=======
 import Swal from 'sweetalert2';
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/PersonalizarPizza.jsx
 import '../assets/style/PersonalizarPizza.css';
 
 function PersonalizarPizza() {
@@ -35,12 +31,8 @@ function PersonalizarPizza() {
       Swal.fire({
         icon: 'warning',
         title: 'Campos incompletos',
-<<<<<<< HEAD:src/pages/PersonalizarPizza.jsx
-        text: 'Completá el nombre, masa y salsa',
-=======
         text: 'Completá el nombre, masa y salsa antes de continuar',
         confirmButtonColor: '#d62828',
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/PersonalizarPizza.jsx
       });
       return;
     }
@@ -83,15 +75,6 @@ function PersonalizarPizza() {
 
       Swal.fire({
         icon: 'success',
-<<<<<<< HEAD:src/pages/PersonalizarPizza.jsx
-        title: 'Pizza agregada',
-        text: `Agregaste "${pizzaGuardada.nombre}" al carrito por $${pizzaGuardada.precio}`,
-        confirmButtonText: 'Ir al pedido'
-      }).then(() => {
-        navigate('/pedido');
-      });
-
-=======
         title: '¡Pizza agregada!',
         text: `Agregaste "${pizzaGuardada.nombre}" al carrito por $${pizzaGuardada.precio}`,
         confirmButtonColor: '#2a9d8f',
@@ -99,17 +82,13 @@ function PersonalizarPizza() {
         navigate('/pedido');
       });
       
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/PersonalizarPizza.jsx
     } catch (error) {
       console.error('🚨 Error al guardar pizza personalizada:', error);
       Swal.fire({
         icon: 'error',
         title: 'Error',
         text: 'No se pudo guardar la pizza personalizada',
-<<<<<<< HEAD:src/pages/PersonalizarPizza.jsx
-=======
         confirmButtonColor: '#d62828',
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/PersonalizarPizza.jsx
       });
     }
   };

@@ -1,10 +1,6 @@
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
-<<<<<<< HEAD:src/pages/Contact.jsx
-import Swal from 'sweetalert2'; // 👈 importamos SweetAlert2
-=======
 import Swal from 'sweetalert2';
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/Contact.jsx
 import '../assets/style/contacto.css';
 
 function Contact() {
@@ -16,10 +12,7 @@ function Contact() {
     comentario: ''
   });
 
-<<<<<<< HEAD:src/pages/Contact.jsx
-=======
   const [, setEnviado] = useState(false);
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/Contact.jsx
   const [errores, setErrores] = useState({});
 
   const handleChange = (e) => {
@@ -53,13 +46,6 @@ function Contact() {
 
     if (Object.keys(erroresValidados).length > 0) {
       setErrores(erroresValidados);
-<<<<<<< HEAD:src/pages/Contact.jsx
-      Swal.fire({
-        icon: 'warning',
-        title: 'Campos incompletos',
-        text: 'Por favor, revisá los errores antes de enviar.',
-      });
-=======
       setEnviado(false);
 
       Swal.fire({
@@ -68,7 +54,6 @@ function Contact() {
         text: 'Por favor corrige los errores antes de enviar.'
       });
 
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/Contact.jsx
       return;
     }
 
@@ -86,13 +71,7 @@ function Contact() {
       'yOGfGlzhWIi4o2aLD'         // Tu Public Key
     )
     .then(() => {
-      Swal.fire({
-        icon: 'success',
-        title: '¡Mensaje enviado!',
-        text: 'Gracias por tu mensaje, te vamos a responder muy pronto 🍕',
-        timer: 2000,
-        showConfirmButton: false
-      });
+      setEnviado(true);
       setFormData({
         nombre: '',
         apellido: '',
@@ -112,11 +91,7 @@ function Contact() {
       Swal.fire({
         icon: 'error',
         title: 'Error',
-<<<<<<< HEAD:src/pages/Contact.jsx
-        text: 'Hubo un problema al enviar tu consulta. Intentalo de nuevo más tarde.',
-=======
         text: 'Hubo un problema al enviar tu consulta. Intenta nuevamente.'
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/Contact.jsx
       });
     });
   };

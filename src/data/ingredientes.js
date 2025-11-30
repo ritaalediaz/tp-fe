@@ -26,5 +26,4 @@ export const ingredientes = {
     { id: 'langostinos', nombre: 'Langostinos', precio: 5500 }
 
   ]
-
 };

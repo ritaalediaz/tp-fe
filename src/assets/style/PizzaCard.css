@@ -236,10 +236,6 @@ h2 {
   }
 }
 
-<<<<<<< HEAD:src/assets/style/PizzaCard.css
-}
-
-=======
 /* 💻 Notebooks pequeñas: 992–1199px */
 @media (min-width: 992px) and (max-width: 1199px) {
   .pizza-contenedor3 {
@@ -272,4 +268,3 @@ h2 {
     font-size: 1.15rem;
   }
 }
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/assets/style/PizzaCard.css

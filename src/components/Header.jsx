@@ -48,10 +48,6 @@ function Header() {
 
           {/* Menú izquierdo */}
           <ul className={`menu-izquierda ${menuOpen ? "open" : ""}`}>
-<<<<<<< HEAD:src/components/Header.jsx
-            {/* 👇 Solo un link a la página unificada */}
-            <li><Link to="/iniciar-sesion">Iniciar sesión</Link></li>
-=======
             {cliente ? (
               <>
                 <li className="bienvenida">Hola, {cliente.nombre_usuario} 🍕</li>
@@ -64,7 +60,6 @@ function Header() {
             ) : (
               <li><Link to="/iniciar-sesion">Iniciar sesión</Link></li>
             )}
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/components/Header.jsx
           </ul>
 
           {/* Menú derecho */}

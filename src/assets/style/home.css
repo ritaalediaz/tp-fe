@@ -182,15 +182,6 @@
     gap: 30px;
   }
 
-<<<<<<< HEAD:src/assets/style/home.css
-/* 🖥️ Pantallas ultra anchas / 4K */
-@media (min-width: 2000px) {
-  .Intro-contenido h1 { font-size: 8rem; }
-  .Intro-contenido h2 { font-size: 5rem; }
-  .Intro-contenido h3 { font-size: 2.2rem; }
-  .Intro-recuadro { margin-left: 22vw; }
-}
-=======
   .Intro-recuadro {
     padding: 3rem;
     max-width: 900px;
@@ -200,4 +191,3 @@
     width: 500px; /* tamaño original */
   }
 }
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/assets/style/home.css

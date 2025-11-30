@@ -155,9 +155,6 @@
   .form-group input {
     margin-bottom: 5px;
   }
-<<<<<<< HEAD:src/assets/style/PersonalizarPizza.css
-}
-=======
 }
 /* === SweetAlert2 custom styles === */
 .swal2-popup {
@@ -201,4 +198,3 @@
   transform: scale(1.05);
   transition: transform 0.2s ease-in-out;
 }
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/assets/style/PersonalizarPizza.css

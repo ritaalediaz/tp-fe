@@ -8,6 +8,7 @@ function PedidoCompleto() {
   const { pedidoLista, setPedidoLista, setPedido } = useContext(PedidoContext);
   const [pago, setPago] = useState('');
   const [envio, setEnvio] = useState('');
+  const [direccion, setDireccion] = useState('');
   const [pedidoEnviado, setPedidoEnviado] = useState(false);
 
   // Estados adicionales para pago
@@ -21,15 +22,7 @@ function PedidoCompleto() {
 
   const confirmarPedido = async () => {
     if (!pago || !envio) {
-<<<<<<< HEAD:src/pages/PedidoCompleto.jsx
-      Swal.fire({
-        icon: 'warning',
-        title: 'Campos incompletos',
-        text: 'Por favor, completá medio de pago y forma de envío',
-      });
-=======
       Swal.fire({ icon: 'warning', title: 'Campos incompletos', text: 'Seleccioná pago y envío' });
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/PedidoCompleto.jsx
       return;
     }
 
@@ -64,11 +57,7 @@ function PedidoCompleto() {
       cliente_id: cliente.id,
       forma_envio: envio,
       medio_pago: pago,
-<<<<<<< HEAD:src/pages/PedidoCompleto.jsx
-      direccion_envio: "" // agregado vacío para que el backend no rompa
-=======
       direccion_envio: direccion || ""
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/PedidoCompleto.jsx
     };
 
     try {
@@ -109,46 +98,18 @@ function PedidoCompleto() {
         title: '¡Pedido confirmado!',
         text: 'Tu pedido está en preparación 🍕',
         confirmButtonText: 'Volver al inicio'
-<<<<<<< HEAD:src/pages/PedidoCompleto.jsx
-      }).then(() => {
-        navigate('/');
-      });
-
-    } catch (error) {
-      console.error('🚨 Error en confirmarPedido:', error);
-      Swal.fire({
-        icon: 'error',
-        title: 'Error',
-        text: 'Hubo un problema al confirmar el pedido',
-      });
-=======
       }).then(() => navigate('/'));
 
     } catch (error) {
       console.error('🚨 Error en confirmarPedido:', error);
       Swal.fire({ icon: 'error', title: 'Error', text: 'Hubo un problema al confirmar el pedido' });
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/PedidoCompleto.jsx
     }
   };
 
   return (
     <div className="pizza-contenedor">
-<<<<<<< HEAD:src/pages/PedidoCompleto.jsx
-      <div className="tarjeta-pizza">
-        {pedidoEnviado ? (
-          <>
-            <h2>🎉 ¡Pedido confirmado!</h2>
-            <p>Has elegido pagar con <strong>{pago}</strong> y recibir tu pedido por <strong>{envio}</strong>.</p>
-            <p>Gracias por tu compra. Tu pedido está en preparación 🍕</p>
-            <button className="btn-agregar" onClick={() => navigate('/')}>
-              Volver al inicio
-            </button>
-          </>
-        ) : (
-=======
       <div className="tarjeta-pizza2">
         {!pedidoEnviado ? (
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/PedidoCompleto.jsx
           <>
             <h2>🛒 Tu pedido</h2>
             {pedidoLista.length === 0 ? (
@@ -168,10 +129,7 @@ function PedidoCompleto() {
 
                 <p className="precio">💰 Total: ${totalFinal}</p>
 
-<<<<<<< HEAD:src/pages/PedidoCompleto.jsx
-=======
                 {/* Medio de pago */}
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/PedidoCompleto.jsx
                 <section>
                   <h3>💳 Medio de pago</h3>
                   <label>

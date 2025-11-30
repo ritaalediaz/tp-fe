@@ -5,30 +5,6 @@ import "../assets/style/IniciarSesion.css";
 import Swal from "sweetalert2";
 
 function IniciarSesion() {
-<<<<<<< HEAD:src/pages/IniciarSesion.jsx
-  const [isLogin, setIsLogin] = useState(true); // alterna entre login y registro
-  const navigate = useNavigate();
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    if (isLogin) {
-      Swal.fire({
-        icon: "success",
-        title: "¡Bienvenido!",
-        text: "Has iniciado sesión correctamente",
-        confirmButtonColor: "#ff7300",
-      });
-      navigate("/"); // redirige al home
-    } else {
-      Swal.fire({
-        icon: "success",
-        title: "¡Registro exitoso!",
-        text: "Tu cuenta fue creada correctamente",
-        confirmButtonColor: "#ff7300",
-      });
-      setIsLogin(true); // vuelve al login
-=======
   const [isLogin, setIsLogin] = useState(true);
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
@@ -118,7 +94,6 @@ function IniciarSesion() {
           text: "No se pudo conectar al servidor",
         });
       }
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/IniciarSesion.jsx
     }
   };
 
@@ -129,12 +104,6 @@ function IniciarSesion() {
 
         <form onSubmit={handleSubmit}>
           {!isLogin && (
-<<<<<<< HEAD:src/pages/IniciarSesion.jsx
-            <input type="text" placeholder="Nombre completo" required />
-          )}
-          <input type="email" placeholder="Correo electrónico" required />
-          <input type="password" placeholder="Contraseña" required />
-=======
             <input
               type="text"
               placeholder="Nombre completo"
@@ -157,38 +126,20 @@ function IniciarSesion() {
             onChange={(e) => setPassword(e.target.value)}
             required
           />
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/IniciarSesion.jsx
 
           <button type="submit" className="boton-login">
             {isLogin ? "Entrar" : "Crear cuenta"}
           </button>
         </form>
 
-<<<<<<< HEAD:src/pages/IniciarSesion.jsx
-        <button
-          id="volver"
-          onClick={() => navigate("/")}
-        >
-=======
         <button id="volver" onClick={() => navigate("/")}>
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/IniciarSesion.jsx
           Volver
         </button>
 
         <div style={{ marginTop: "15px", textAlign: "center" }}>
           <button
             onClick={() => setIsLogin(!isLogin)}
-<<<<<<< HEAD:src/pages/IniciarSesion.jsx
-            style={{
-              background: "none",
-              border: "none",
-              color: "#ffd700",
-              fontWeight: "bold",
-              cursor: "pointer",
-            }}
-=======
             className="toggle-text"
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/IniciarSesion.jsx
           >
             {isLogin
               ? "¿No tienes cuenta? Regístrate aquí"
@@ -200,9 +151,4 @@ function IniciarSesion() {
   );
 }
 
-<<<<<<< HEAD:src/pages/IniciarSesion.jsx
 export default IniciarSesion;
-
-=======
-export default IniciarSesion;
->>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/pages/IniciarSesion.jsx
