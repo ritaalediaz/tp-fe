@@ -1,3 +1,4 @@
+<<<<<<< HEAD:src/assets/style/IniciarSesion.css
 main {
   display: flex;
   justify-content: flex-end; /* alinea el contenido a la derecha */
@@ -6,12 +7,18 @@ main {
   padding: 20px;
 }
 
+=======
+>>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/assets/style/IniciarSesion.css
 .formulario {
   background-color: rgba(0, 0, 0, 0.7);
   padding: 30px;
   border-radius: 15px;
   width: 600px;
+<<<<<<< HEAD:src/assets/style/IniciarSesion.css
   margin: 30px 50px 30px auto; /* Empuja el formulario hacia el margen derecho */
+=======
+  margin: 30px 60px 90px 0;   /* 👉 margen derecho para separarlo del borde */
+>>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/assets/style/IniciarSesion.css
   color: rgb(255, 255, 255);
   font-family: 'Times New Roman', Times, serif;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
@@ -91,6 +98,7 @@ main {
   color: #000;
 }
 
+<<<<<<< HEAD:src/assets/style/IniciarSesion.css
 /* Responsividad */
 @media (max-width: 600px) {
   .formulario {
@@ -116,4 +124,22 @@ main {
     width: 90%;
     margin: 20px auto;
   }
+=======
+/* Botón de alternar login/registro */
+.toggle-text {
+  background: none;
+  border: none;
+  color: #ffd700;        /* dorado brillante */
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: underline; /* lo hace más visible como enlace */
+  transition: color 0.3s ease;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.toggle-text:hover {
+  color: #ff7300;        /* naranja al pasar el mouse */
+>>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/assets/style/IniciarSesion.css
 }

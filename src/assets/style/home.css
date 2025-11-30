@@ -1,17 +1,8 @@
-main {
-  padding: 6rem 2rem 2rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  min-height: calc(100vh - 60px);
-  flex-direction: column;
-  width: 100%;
-}
 
 .home-background {
   position: relative;
   z-index: 1;
+
 }
 
 .Intro {
@@ -32,13 +23,12 @@ main {
   padding: 1.5rem;
   text-align: left;
 }
-
 .Intro-recuadro {
   padding: 2rem;
   border-radius: 10px;
   width: 100%;
   max-width: 800px;
-  margin-left: 18vw; 
+  margin: 0 auto;   /* centra horizontalmente */
   position: relative;
   z-index: 2;
 }
@@ -54,7 +44,7 @@ main {
 }
 
 .Intro-contenido h1 {
-  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-size: clamp(3.5rem, 9vw, 9rem);
   margin-bottom: 0.3rem;
   line-height: 1.1;
   color: rgb(255, 217, 0);
@@ -65,14 +55,15 @@ main {
   font-size: clamp(2rem, 6vw, 5rem);
   margin-bottom: 0.3rem;
   line-height: 1.1;
-  text-shadow: 5px 2px 10px rgba(255, 254, 253, 0.6);
+  color: rgb(255, 217, 0);
+  text-shadow: 5px 2px 10px rgba(10, 10, 10, 0.6);
 }
 
 .Intro-contenido h3 {
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: bold;
   margin-bottom: 0.3rem;
-  letter-spacing: 0.3rem;
+  letter-spacing: 0.35rem;
   line-height: 1.1;
   color: #fff;
   text-shadow: 5px 5px 10px rgba(0,0,0,0.6);
@@ -112,70 +103,86 @@ main {
   to   { opacity: 0; visibility: hidden; }
 }
 
-/* 📱 Móviles muy pequeños */
-@media (max-width: 374px) {
-  .Intro-contenido h1 { font-size: 2rem; }
-  .Intro-contenido h2 { font-size: 1.5rem; }
-  .Intro-contenido h3 { font-size: 1rem; letter-spacing: 0.1rem; }
-  .Intro-recuadro { margin-left: 0; padding: 1rem; }
+/* 📱 Móviles muy pequeños: hasta 767px */
+@media (max-width: 767px) {
+  .Intro {
+    max-width: 95%;
+    padding: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .Intro-grid {
+    grid-template-columns: 1fr; /* una sola columna */
+    padding: 1rem;
+  }
+
+  .Intro-recuadro {
+    padding: 1.5rem;
+    max-width: 95%;
+  }
+
+  .logo-animado {
+    width: 220px; /* logo más chico en móviles */
+  }
 }
 
-/* 📱 Móviles pequeños */
-@media (min-width: 375px) and (max-width: 479px) {
-  .Intro-contenido h1 { font-size: 2.5rem; }
-  .Intro-contenido h2 { font-size: 1.8rem; }
-  .Intro-contenido h3 { font-size: 1.2rem; }
-  .Intro-recuadro { margin-left: 0; padding: 1.2rem; }
-}
-
-/* 📱 Móviles grandes */
-@media (min-width: 480px) and (max-width: 599px) {
-  .Intro-contenido h1 { font-size: 3rem; }
-  .Intro-contenido h2 { font-size: 2rem; }
-  .Intro-contenido h3 { font-size: 1.3rem; }
-  .Intro-recuadro { margin-left: 5vw; }
-}
-
-/* 📱 Phablets */
-@media (min-width: 600px) and (max-width: 767px) {
-  .Intro-contenido h1 { font-size: 3.5rem; }
-  .Intro-contenido h2 { font-size: 2.2rem; }
-  .Intro-contenido h3 { font-size: 1.4rem; }
-  .Intro-recuadro { margin-left: 10vw; }
-}
-
-/* 📲 Tablets verticales */
+/* 📲 Tablets: 768–991px */
 @media (min-width: 768px) and (max-width: 991px) {
-  .Intro-contenido h1 { font-size: 4rem; }
-  .Intro-contenido h2 { font-size: 2.5rem; }
-  .Intro-contenido h3 { font-size: 1.5rem; }
-  .Intro-recuadro { margin-left: 12vw; }
+  .Intro {
+    max-width: 700px;
+    padding: 1.2rem;
+  }
+
+  .Intro-grid {
+    grid-template-columns: 1fr 1fr; /* dos columnas */
+    gap: 20px;
+  }
+
+  .Intro-recuadro {
+    padding: 2rem;
+    max-width: 650px;
+  }
+
+  .logo-animado {
+    width: 300px;
+  }
 }
 
-/* 💻 Tablets horizontales / notebooks pequeñas */
+/* 💻 Desktop estándar: 992–1199px */
 @media (min-width: 992px) and (max-width: 1199px) {
-  .Intro-contenido h1 { font-size: 5rem; }
-  .Intro-contenido h2 { font-size: 3rem; }
-  .Intro-contenido h3 { font-size: 1.6rem; }
-  .Intro-recuadro { margin-left: 15vw; }
+  .Intro {
+    max-width: 850px;
+    padding: 1.5rem;
+  }
+
+  .Intro-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+
+  .Intro-recuadro {
+    padding: 2.5rem;
+    max-width: 800px;
+  }
+
+  .logo-animado {
+    width: 400px;
+  }
 }
 
-/* 🖥️ Notebooks / desktops estándar */
-@media (min-width: 1200px) and (max-width: 1599px) {
-  .Intro-contenido h1 { font-size: 6rem; }
-  .Intro-contenido h2 { font-size: 3.5rem; }
-  .Intro-contenido h3 { font-size: 1.8rem; }
-  .Intro-recuadro { margin-left: 18vw; }
-}
+/* 🖥️ Pantallas grandes: 1200px en adelante */
+@media (min-width: 1200px) {
+  .Intro {
+    max-width: 1000px;
+    padding: 2rem;
+  }
 
-/* 🖥️ Monitores grandes */
-@media (min-width: 1600px) and (max-width: 1999px) {
-  .Intro-contenido h1 { font-size: 7rem; }
-  .Intro-contenido h2 { font-size: 4rem; }
-  .Intro-contenido h3 { font-size: 2rem; }
-  .Intro-recuadro { margin-left: 20vw; }
-}
+  .Intro-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
 
+<<<<<<< HEAD:src/assets/style/home.css
 /* 🖥️ Pantallas ultra anchas / 4K */
 @media (min-width: 2000px) {
   .Intro-contenido h1 { font-size: 8rem; }
@@ -183,3 +190,14 @@ main {
   .Intro-contenido h3 { font-size: 2.2rem; }
   .Intro-recuadro { margin-left: 22vw; }
 }
+=======
+  .Intro-recuadro {
+    padding: 3rem;
+    max-width: 900px;
+  }
+
+  .logo-animado {
+    width: 500px; /* tamaño original */
+  }
+}
+>>>>>>> 3967e8ca33bd4c4f6418e3c102003b19d9dc6212:pizza-conmigo/src/assets/style/home.css

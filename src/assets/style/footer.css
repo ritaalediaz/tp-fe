@@ -1,40 +1,45 @@
 .mi-footer {
   background-color: rgba(0, 0, 0, 0.5);
   color: white;
-  padding: 2rem 1rem;
+  padding: 1.5rem 1rem;   /* menos padding */
   text-align: center;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1rem;
+  align-items: center;   /* centra horizontalmente todo */
+  gap: 1rem;             /* menos separación */
   margin-top: auto;
 }
 
 .footer-content {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-direction: column; /* siempre columna */
+  align-items: center;    /* centra logo y redes */
   gap: 1rem;
   width: 100%;
 }
 
+.footer-logo {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
 .logo-img {
-  max-width: 100px;
+  max-width: 100px;   /* más chico */
   height: auto;
   display: block;
-  margin: 0 auto;
 }
 
 .social-icons {
   display: flex;
-  gap: 1rem;
+  gap: 0.8rem;        /* menos espacio entre íconos */
   justify-content: center;
   flex-wrap: wrap;
 }
 
 .social-icon {
-  width: 30px;
-  height: 30px;
+  width: 25px;        /* más chico */
+  height: 25px;
   transition: transform 0.2s ease-in-out;
 }
 
@@ -44,47 +49,28 @@
 
 .mi-footer p {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.8rem;  /* más chico */
   text-align: center;
-  padding-top: 0.5rem;
+  padding-top: 0.3rem;
 }
 
-
-/* 📱 Móviles pequeños o estándar */
-@media (min-width: 375px) and (max-width: 479px) {
-  .logo-img { max-width: 80px; }
-  .social-icon { width: 26px; height: 26px; }
-  .mi-footer p { font-size: 0.8rem; }
+/* 📲 Tablets (>=768px) */
+@media (min-width: 768px) {
+  .logo-img { max-width: 110px; }
+  .social-icon { width: 28px; height: 28px; }
+  .mi-footer p { font-size: 0.9rem; }
 }
 
-
-/* 📲 Tablets en orientación vertical */
-@media (min-width: 768px) and (max-width: 991px) {
-  .footer-content { flex-direction: row; justify-content: space-around; }
+/* 💻 Desktop (>=1200px) */
+@media (min-width: 1200px) {
   .logo-img { max-width: 120px; }
-  .social-icon { width: 32px; height: 32px; }
+  .social-icon { width: 30px; height: 30px; }
   .mi-footer p { font-size: 1rem; }
 }
 
-/* 💻 Tablets horizontales o notebooks pequeñas */
-@media (min-width: 992px) and (max-width: 1199px) {
-  .footer-content { flex-direction: row; justify-content: space-between; }
+/* 🖥️ Pantallas grandes (>=1600px) */
+@media (min-width: 1600px) {
   .logo-img { max-width: 130px; }
-  .social-icon { width: 34px; height: 34px; }
-  .mi-footer p { font-size: 1rem; }
-}
-
-/* 🖥️ Notebooks o desktops estándar */
-@media (min-width: 1200px) and (max-width: 1599px) {
-  .footer-content { flex-direction: row; justify-content: space-between; }
-  .logo-img { max-width: 150px; }
-  .social-icon { width: 36px; height: 36px; }
-  .mi-footer p { font-size: 1.1rem; }
-}
-
-/* 🖥️ Monitores grandes */
-@media (min-width: 1600px) and (max-width: 1999px) {
-  .logo-img { max-width: 160px; }
-  .social-icon { width: 40px; height: 40px; }
-  .mi-footer p { font-size: 1.2rem; }
+  .social-icon { width: 32px; height: 32px; }
+  .mi-footer p { font-size: 1rem; } /* ya no lo seguimos aumentando */
 }
