@@ -46,7 +46,7 @@ bash
 git clone https://github.com/usuario/pizza-react-app.git
 
 # Instalar dependencias
-npm install
+npm install, npm install firebase, npm install cors, npm install @nestjs/typeorm typeorm mysql2, npm install @nestjs/config, npm install axios
 
 # Ejecutar en modo desarrollo
 npm start
