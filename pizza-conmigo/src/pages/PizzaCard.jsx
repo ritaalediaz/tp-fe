@@ -14,7 +14,7 @@ function PizzaCard() {
 
   // 🔗 Traer pizzas del backend
   useEffect(() => {
-    axios.get("http://localhost:3000/pizzas") // endpoint de Juan
+    axios.get("http://localhost:3000/pizzas") // endpoint 
       .then((res) => {
         setPizzas(res.data);
       })
@@ -71,7 +71,7 @@ function PizzaCard() {
         setTotal(0);
         Swal.fire({
           icon: 'success',
-          title: 'Carrito vaciado',
+          title: 'Carrito vacio',
           timer: 1200,
           showConfirmButton: false
         });
@@ -79,9 +79,10 @@ function PizzaCard() {
     });
   };
 
-  return (
-    <>
-      <div className="pizza-contenedor">
+return (
+  <main className="page-pizzas">
+    <div className="pizzas-wrapper">
+      <div className="pizza-contenedor3">
         {pizzas.map(pizza => (
           <PizzaCardItem
             key={pizza.id}
@@ -119,8 +120,10 @@ function PizzaCard() {
           </button>
         </div>
       </div>
-    </>
-  );
+    </div>
+  </main>
+);
+
 }
 
 export default PizzaCard;
