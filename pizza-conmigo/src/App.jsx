@@ -1,12 +1,10 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-
-// 🧩 Componentes
 import Layout from './components/Layout';
 import { PedidoProvider } from './context/PedidoContext';
+import ProtectedRoute from './components/ProtectedRoute';
+import AdminPanel from './components/AdminPanel';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import ProtectedRoute from './components/ProtectedRoute';
-import AdminPanel from './components/AdminPanel'; // 👈 nuevo import
 
 // 📄 Páginas
 import Home from './pages/Home';
@@ -18,7 +16,6 @@ import PedidoCompleto from './pages/PedidoCompleto';
 import CrudUsuarios from './pages/CrudUsuarios'; 
 import IniciarSesion from "./pages/IniciarSesion";
 
-// 🎨 Estilos
 import './assets/style/home.css';
 import './assets/style/contacto.css';
 import './assets/style/aboutus.css';
@@ -27,7 +24,6 @@ import './assets/style/Registro.css';
 import './assets/style/header.css';
 import './assets/style/footer.css';
 import './App.css';
-
 
 function App() {
   return (
@@ -47,7 +43,7 @@ function App() {
             <Route
               path="/pedido"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredRole="cliente">
                   <PedidoCompleto />
                 </ProtectedRoute>
               }
@@ -55,7 +51,7 @@ function App() {
             <Route
               path="/usuarios"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredRole="admin">
                   <CrudUsuarios />
                 </ProtectedRoute>
               }
@@ -63,7 +59,7 @@ function App() {
             <Route
               path="/admin"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredRole="admin">
                   <AdminPanel />
                 </ProtectedRoute>
               }

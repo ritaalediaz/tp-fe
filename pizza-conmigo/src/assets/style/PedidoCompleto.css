@@ -1,21 +1,25 @@
 /* Contenedor principal del pedido */
 .pizza-contenedor {
-  display: flex;              /* un solo card centrado */
+  display: flex;
   justify-content: center;
   padding: 2rem;
-  margin: 0 auto;             /* centrado automático */
-  max-width: 900px;           /* ancho razonable */
+  margin: 0 auto;
+  max-width: 900px;
 }
 
+/* Tarjeta del pedido */
 .tarjeta-pizza {
   background: #fcf2cd;
   border-radius: 8px;
   padding: 1.5rem;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
   width: 100%;
-  max-width: 600px;           /* límite para que no se estire demasiado */
+  max-width: 600px;
+  height: auto;               /* ✅ se adapta al contenido */
+  overflow-y: visible;        /* ✅ no corta nada */
 }
 
+/* Botón confirmar */
 .btn-agregar {
   background-color: #e63946;
   color: white;
@@ -25,12 +29,11 @@
   cursor: pointer;
 }
 
-/* === SweetAlert2 === */
+/* SweetAlert2 */
 .swal2-popup {
   background: #fcf2cd;
   border-radius: 12px;
   box-shadow: 0 0 15px rgba(0,0,0,0.2);
-  font-family: 'Arial', sans-serif;
 }
 
 .swal2-title {
@@ -58,7 +61,7 @@
   padding: 0.6rem 1.2rem !important;
 }
 
-/* Responsivo */
+/* Responsive */
 @media (max-width: 600px) {
   .pizza-contenedor {
     padding: 1rem;

@@ -17,11 +17,11 @@ function IniciarSesion() {
     if (isLogin) {
       // LOGIN
       try {
-        const res = await fetch("http://localhost:3000/clientes/login", {
+        const res = await fetch("http://127.0.0.1:3000/clientes/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            nombre_usuario: email,   // 👈 usamos email como nombre_usuario
+            nombre_usuario: nombre,
             contraseña: password,
           }),
         });
@@ -29,7 +29,6 @@ function IniciarSesion() {
         const data = await res.json();
 
         if (res.ok) {
-          // Guardamos cliente y rol en localStorage
           localStorage.setItem("cliente", JSON.stringify(data.cliente));
           localStorage.setItem("rol", data.cliente.rol.toLowerCase());
 
@@ -39,11 +38,10 @@ function IniciarSesion() {
             text: "Has iniciado sesión correctamente",
             confirmButtonColor: "#ff7300",
           }).then(() => {
-            // Redirección automática según rol
             if (data.cliente.rol.toLowerCase() === "admin") {
-              navigate("/usuarios"); // 👈 admin va al listado de usuarios
+              navigate("/usuarios");
             } else {
-              navigate("/"); // 👈 cliente va al Home
+              navigate("/");
             }
           });
         } else {
@@ -64,37 +62,32 @@ function IniciarSesion() {
     } else {
       // REGISTRO
       try {
-        const res = await fetch("http://localhost:3000/clientes", {
+        const res = await fetch("http://127.0.0.1:3000/clientes", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            nombre_usuario: email,   // 👈 unificamos con login
+            nombre_usuario: nombre,
             email,
             contraseña: password,
+            rol: "cliente"
           }),
         });
 
         const data = await res.json();
 
         if (res.ok) {
-          // Guardamos cliente y rol en localStorage
+          // 🔹 Guardar sesión también en registro
           localStorage.setItem("cliente", JSON.stringify(data.cliente));
-          localStorage.setItem("rol", data.cliente.rol.toLowerCase());
+          localStorage.setItem("rol", (data.cliente?.rol || "cliente").toLowerCase());
 
           Swal.fire({
             icon: "success",
             title: "¡Registro exitoso!",
-            text: "Tu cuenta fue creada correctamente",
+            text: data.mensaje || "Tu cuenta fue creada correctamente",
             confirmButtonColor: "#ff7300",
           }).then(() => {
-            // Redirección automática según rol
-            if (data.cliente.rol.toLowerCase() === "admin") {
-              navigate("/usuarios"); // 👈 admin va al listado de usuarios
-            } else {
-              navigate("/"); // 👈 cliente va al Home
-            }
+            navigate("/"); // o al login, según prefieras
           });
-          setIsLogin(true);
         } else {
           Swal.fire({
             icon: "error",
@@ -118,22 +111,24 @@ function IniciarSesion() {
         <h3>{isLogin ? "Iniciar Sesión" : "Registrarse"}</h3>
 
         <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            placeholder="Nombre de usuario"
+            value={nombre}
+            onChange={(e) => setNombre(e.target.value)}
+            required
+          />
+
           {!isLogin && (
             <input
-              type="text"
-              placeholder="Nombre completo"
-              value={nombre}
-              onChange={(e) => setNombre(e.target.value)}
+              type="email"
+              placeholder="Correo electrónico"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               required
             />
           )}
-          <input
-            type="email"
-            placeholder="Correo electrónico"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
+
           <input
             type="password"
             placeholder="Contraseña"

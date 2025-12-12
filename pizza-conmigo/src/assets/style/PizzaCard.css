@@ -3,21 +3,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;          /* ocupa todo el ancho */
-  max-width: 2200px;    /* suficiente para 6 columnas */
+  width: 100%;
+  max-width: 1600px;   /* suficiente para 4 columnas */
   margin: 0 auto;
 }
 
-
-/* === Grid de pizzas: 6 columnas fijas === */
+/* === Grid de pizzas: 4 columnas fijas === */
 .pizza-contenedor3 {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(4, 1fr); /* 👈 siempre 4 columnas */
   gap: 20px;
   padding: 20px;
   width: 100%;
 }
-
 
 /* === Card de pizza === */
 .tarjeta-pizza {
@@ -32,10 +30,8 @@
   font-weight: bold;
   font-size: 1rem;
   width: 100%;          /* ocupa toda la columna */
-  height: 500px;        /* más compacto */
-  max-width: none;      /* ❌ quitamos el límite de 350px */
+  height: 500px;
   padding: 10px;
- 
 }
 
 .pizza-imagen {
@@ -218,17 +214,16 @@ h2 {
   .pizza-contenedor3 {
     grid-template-columns: 1fr; /* una sola columna */
   }
-
   .tarjeta-pizza {
-    height: auto;       /* que se adapte al contenido */
-    font-size: 0.9rem;  /* tipografía más chica */
+    height: auto;
+    font-size: 0.9rem;
   }
 }
 
 /* 📲 Tablets horizontales: 768–991px */
 @media (min-width: 768px) and (max-width: 991px) {
   .pizza-contenedor3 {
-    grid-template-columns: repeat(3, 1fr); /* tres columnas */
+    grid-template-columns: repeat(2, 1fr); /* dos columnas */
   }
   .tarjeta-pizza {
     height: 450px;
@@ -239,7 +234,7 @@ h2 {
 /* 💻 Notebooks pequeñas: 992–1199px */
 @media (min-width: 992px) and (max-width: 1199px) {
   .pizza-contenedor3 {
-    grid-template-columns: repeat(4, 1fr); /* cuatro columnas */
+    grid-template-columns: repeat(3, 1fr); /* tres columnas */
   }
   .tarjeta-pizza {
     height: 480px;
@@ -247,24 +242,13 @@ h2 {
   }
 }
 
-/* 🖥️ Desktop estándar: 1200–1599px */
-@media (min-width: 1200px) and (max-width: 1599px) {
+/* 🖥️ Desktop estándar: 1200px en adelante */
+@media (min-width: 1200px) {
   .pizza-contenedor3 {
-    grid-template-columns: repeat(5, 1fr); /* cinco columnas */
+    grid-template-columns: repeat(4, 1fr); /* cuatro columnas fijas */
   }
   .tarjeta-pizza {
     height: 500px;
     font-size: 1.1rem;
-  }
-}
-
-/* 🖥️ Monitores grandes: 1600px en adelante */
-@media (min-width: 1600px) {
-  .pizza-contenedor3 {
-    grid-template-columns: repeat(6, 1fr); /* seis columnas */
-  }
-  .tarjeta-pizza {
-    height: 520px;
-    font-size: 1.15rem;
   }
 }

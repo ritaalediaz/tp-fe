@@ -7,12 +7,18 @@ export function PedidoProvider({ children }) {
   const [pedido, setPedido] = useState(null);
   const [pedidoLista, setPedidoLista] = useState([]);
 
+  const vaciarPedido = () => {
+    setPedido(null);
+    setPedidoLista([]);
+  };
+
   return (
     <PedidoContext.Provider value={{
       pedido,
       setPedido,
       pedidoLista,
-      setPedidoLista
+      setPedidoLista,
+      vaciarPedido
     }}>
       {children}
     </PedidoContext.Provider>

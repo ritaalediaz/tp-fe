@@ -1,17 +1,17 @@
-
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import "../assets/style/Header.css";
+import { PedidoContext } from "../context/PedidoContext";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cliente, setCliente] = useState(null);
   const navigate = useNavigate();
   const location = useLocation();
+  const { vaciarPedido } = useContext(PedidoContext);
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
 
-  // Cargar sesión al montar y cuando cambia la ruta
   useEffect(() => {
     try {
       const raw = localStorage.getItem("cliente");
@@ -21,33 +21,24 @@ function Header() {
     }
   }, [location.pathname]);
 
-  // Escuchar cambios de localStorage (por si otra parte de la app modifica la sesión)
-  useEffect(() => {
-    const onStorage = (e) => {
-      if (e.key === "cliente") {
-        setCliente(e.newValue ? JSON.parse(e.newValue) : null);
-      }
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, []);
-
   const cerrarSesion = () => {
     localStorage.removeItem("cliente");
+    localStorage.removeItem("rol");
+    vaciarPedido();
     setCliente(null);
     navigate("/iniciar-sesion");
   };
+
+  const rol = localStorage.getItem("rol"); // 👈 leemos el rol
 
   return (
     <header>
       <nav className="main-nav">
         <div className="menu-container">
-          {/* Botón hamburguesa */}
           <div className="menu-toggle" onClick={toggleMenu}>
             {menuOpen ? "✖" : "☰"}
           </div>
 
-          {/* Menú izquierdo */}
           <ul className={`menu-izquierda ${menuOpen ? "open" : ""}`}>
             {cliente ? (
               <>
@@ -63,13 +54,17 @@ function Header() {
             )}
           </ul>
 
-          {/* Menú derecho */}
           <ul className={`menu-derecha ${menuOpen ? "open" : ""}`}>
             <li><Link to="/">Inicio</Link></li>
             <li><Link to="/quienes-somos">Quiénes Somos</Link></li>
             <li><Link to="/pizzas">Pizzas</Link></li>
             <li><Link to="/personalizarpizzas">Personalizar Pizza</Link></li>
             <li><Link to="/contacto">Contacto</Link></li>
+
+            {/* 🔹 Link visible solo para admin */}
+            {rol === "admin" && (
+              <li><Link to="/usuarios">Panel de Usuarios</Link></li>
+            )}
           </ul>
         </div>
       </nav>
