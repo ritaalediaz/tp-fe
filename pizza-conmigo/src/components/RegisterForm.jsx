@@ -13,10 +13,11 @@ function RegisterForm() {
   const registrarUsuario = async () => {
     if (usuario && correo && clave) {
       try {
-        await axios.post('http://localhost:3000/clientes', {
+        await axios.post('http://127.0.0.1:3000/clientes', {
           nombre_usuario: usuario.trim(),
           email: correo,
           contraseña: clave,
+          rol: "cliente"   // ✅ obligatorio por DTO
         });
         alert('Registro completo');
         navigate('/usuarios');
