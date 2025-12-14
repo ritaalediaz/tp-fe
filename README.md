@@ -1,16 +1,65 @@
-# React + Vite
+🍕 Pizza React App
+📖 Descripción
+Este proyecto es una aplicación Front-End desarrollada en React que simula una página web de venta de pizzas. El objetivo es ofrecer una experiencia interactiva y amigable para los usuarios, permitiendo explorar el catálogo de pizzas, personalizar pedidos, registrarse, iniciar sesión y finalizar compras con opciones de pago y envío.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+🚀 Funcionalidades
+🏠 Inicio: Presentación de la marca y promociones.
 
-Currently, two official plugins are available:
+👥 Quiénes somos: Información sobre la empresa.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🍕 Pizzas: Catálogo con precios y descripciones.
 
-## React Compiler
+🛠️ Pizzas personalizadas: Arma tu pizza con ingredientes a elección.
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+📞 Contacto: Formulario para consultas.
 
-## Expanding the ESLint configuration
+🔑 Registro e inicio de sesión: Autenticación de usuarios.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+🛒 Pedido: Página con detalle del pedido, métodos de pago y envío.
+
+🛠️ Tecnologías utilizadas
+⚛️ React
+
+🌐 React Router
+
+🎨 CSS / Styled Components
+
+🔄 React Hooks
+
+📂 Estructura del proyecto
+Código
+/src
+  /components
+  /pages
+    - Inicio.jsx
+    - QuienesSomos.jsx
+    - Pizzas.jsx
+    - Personalizadas.jsx
+    - Contacto.jsx
+    - Pedido.jsx
+  /assets
+  App.jsx
+  index.js
+▶️ Instalación y ejecución
+bash
+# Clonar repositorio
+git clone https://github.com/usuario/pizza-react-app.git
+
+# Instalar dependencias
+npm install, npm install firebase, npm install cors, npm install @nestjs/typeorm typeorm mysql2, npm install @nestjs/config, npm install axios
+
+# Ejecutar en modo desarrollo
+npm start
+Abrir en el navegador: 👉 http://localhost:3000
+
+📌 Futuras mejoras
+🔗 Integración con API para pedidos en tiempo real.
+
+💳 Pasarela de pagos (MercadoPago/Stripe).
+
+🛠️ Panel de administración para gestionar productos y usuarios.
+
+Link para visualizar la app: https://pizzaconmigofinal.web.app/
+
+👨‍💻 Autor
+Desarrollado por ojo creativo

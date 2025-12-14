@@ -1,40 +1,29 @@
-main {
-  padding: 40px 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  min-height: calc(100vh - 100px);
-}
 .contenedor-formulario h2 {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  font-size: 1.6em;
+  font-size: 1.4em;
   color: #ffffff;
-  
 }
 
 .contenedor-formulario {
-  max-width: 1300px;
+  max-width: 95%;          /* base: ocupa casi todo el ancho en móviles */
   width: 100%;
-  margin-left: 550px; /* 👉 más margen hacia la derecha */
-  margin-right: auto;
-  padding: 50px;
+  margin: 40px auto;       /* centrado en móviles/tablets */
+  padding: 25px;
   background-color: rgba(0, 0, 0, 0.7);
   border-radius: 12px;
   display: flex;
   flex-direction: column;
-  gap: 30px; /* 🔽 menos espacio entre bloques */
+  gap: 20px;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
 }
 
 .contenedor-formulario label {
-  margin-bottom: 20px; /* 🔽 menos espacio entre label y campo */
+  margin-bottom: 10px;
   font-weight: bold;
   color: #ffd700;
-  font-size: 1.2em; 
+  font-size: 1em; 
   display: block;
- 
-  width: 30%;
+  width: 100%;             /* en móviles ocupa todo el ancho */
 }
 
 .contenedor-formulario input[type="text"],
@@ -42,33 +31,13 @@ main {
 .contenedor-formulario input[type="tel"],
 .contenedor-formulario textarea {
   width: 100%;
-  padding: 14px 18px;
+  padding: 12px 16px;
   background-color: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 8px;
   color: #fff;
-  font-size: 1em;
+  font-size: 0.95em;
   box-sizing: border-box;
-}
-
-.contenedor-formulario .input,
-.contenedor-formulario textarea {
-  width: 100%;
-  padding: 34px 18px;
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 8px;
-  color: #fff;
-  font-size: 1em;
-  outline: none;
-  transition: border-color 0.3s ease, background-color 0.3s ease;
-  box-sizing: border-box;
-}
-
-.contenedor-formulario .input:focus,
-.contenedor-formulario textarea:focus {
-  border-color: #ffd700;
-  background-color: rgba(255, 255, 255, 0.2);
 }
 
 .contenedor-formulario textarea {
@@ -80,16 +49,16 @@ main {
   background-color: #ffd700;
   color: #333;
   border: none;
-  padding: 10px 25px;
+  padding: 8px 20px;
   border-radius: 25px;
   cursor: pointer;
-  font-size: 1.1em;
+  font-size: 1em;
   font-weight: bold;
   transition: background-color 0.3s ease, transform 0.2s ease;
-  width: 110px;
-  height: 45px;
+  width: 100px;
+  height: 40px;
   align-self: center;
-  margin-top: 15px;
+  margin-top: 10px;
 }
 
 .btn-enviar:hover {
@@ -98,10 +67,65 @@ main {
 }
 
 iframe {
-  margin-block: 50px;
-  height: 300px;
+  margin-block: 30px;
+  height: 250px;
   width: 100%;
   border: none;
   border-radius: 10px;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* 📲 Tablets (>=768px) */
+@media (min-width: 768px) {
+  .contenedor-formulario {
+    max-width: 700px;
+    margin: 40px auto;   /* sigue centrado */
+    padding: 30px;
+  }
+  .contenedor-formulario label {
+    width: 60%;          /* labels más largos en tablet */
+  }
+  .btn-enviar {
+    width: 110px;
+    height: 42px;
+    font-size: 1em;
+  }
+}
+
+/* 💻 Desktop estándar (>=1200px) */
+@media (min-width: 1200px) {
+  .contenedor-formulario {
+    max-width: 1000px;   /* más ancho */
+    margin-left: 200px;  /* desplazado a la derecha */
+    margin-right: auto;
+    padding: 35px;
+  }
+  .contenedor-formulario label {
+    width: 70%;          /* labels aún más largos */
+    font-size: 1.1em;
+  }
+  .btn-enviar {
+    width: 120px;
+    height: 45px;
+    font-size: 1.05em;
+  }
+}
+
+/* 🖥️ Pantallas grandes (>=1600px) */
+@media (min-width: 1600px) {
+  .contenedor-formulario {
+    max-width: 1200px;   /* aún más ancho */
+    margin-left: 300px;  /* más desplazado a la derecha */
+    margin-right: auto;
+    padding: 40px;
+  }
+  .contenedor-formulario label {
+    width: 80%;          /* labels ocupan casi todo el ancho */
+    font-size: 1.2em;
+  }
+  .btn-enviar {
+    width: 130px;
+    height: 45px;
+    font-size: 1.1em;
+  }
 }

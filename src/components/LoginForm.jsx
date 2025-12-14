@@ -5,8 +5,7 @@ import '../assets/style/Registro.css';
 import Swal from 'sweetalert2';
 
 function LoginForm() {
-  const [usuario, setUsuario] = useState('');
-  
+  const [email, setEmail] = useState('');
   const [clave, setClave] = useState('');
   const navigate = useNavigate();
 
@@ -16,15 +15,14 @@ function LoginForm() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          nombre_usuario: usuario,
+          nombre_usuario: email.trim().toLowerCase(), // usamos el email como nombre_usuario
           contraseña: clave
         })
       });
 
-      if (response.ok) {
-        const data = await response.json();
+      const data = await response.json();
 
-        // Podés guardar el cliente o token en localStorage si querés mantener sesión
+      if (response.ok) {
         localStorage.setItem('cliente', JSON.stringify(data.cliente));
 
         Swal.fire('Inicio de sesión correcto', 'Bienvenido a Pizza Conmigo 🍕', 'success');
@@ -32,7 +30,7 @@ function LoginForm() {
           navigate('/');
         }, 1500);
       } else {
-        Swal.fire('Error', 'Usuario o clave incorrectos', 'error');
+        Swal.fire('Error', data.message || 'Usuario o clave incorrectos', 'error');
       }
     } catch (error) {
       console.error(error);
@@ -45,10 +43,10 @@ function LoginForm() {
       <div className="formulario">
         <h3>Iniciar sesión</h3>
         <input
-          type="text"
-          placeholder="Usuario"
-          value={usuario}
-          onChange={(e) => setUsuario(e.target.value)}
+          type="email"
+          placeholder="Correo electrónico"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           className="form-control mb-2"
         />
         <input

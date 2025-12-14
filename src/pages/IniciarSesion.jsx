@@ -5,28 +5,95 @@ import "../assets/style/IniciarSesion.css";
 import Swal from "sweetalert2";
 
 function IniciarSesion() {
-  const [isLogin, setIsLogin] = useState(true); // alterna entre login y registro
+  const [isLogin, setIsLogin] = useState(true);
+  const [nombre, setNombre] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (isLogin) {
-      Swal.fire({
-        icon: "success",
-        title: "¡Bienvenido!",
-        text: "Has iniciado sesión correctamente",
-        confirmButtonColor: "#ff7300",
-      });
-      navigate("/"); // redirige al home
+      // LOGIN
+      try {
+        const res = await fetch("http://localhost:3000/clientes/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nombre_usuario: email,   // 👈 usamos email como nombre_usuario
+            contraseña: password,
+          }),
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          // 👇 guardamos siempre con la clave "cliente"
+          localStorage.setItem("cliente", JSON.stringify(data.cliente));
+
+          Swal.fire({
+            icon: "success",
+            title: "¡Bienvenido!",
+            text: "Has iniciado sesión correctamente",
+            confirmButtonColor: "#ff7300",
+          });
+          navigate("/");
+        } else {
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: data.message || "Usuario o contraseña incorrectos",
+            confirmButtonColor: "#ff7300",
+          });
+        }
+      } catch {
+        Swal.fire({
+          icon: "error",
+          title: "Error de conexión",
+          text: "No se pudo conectar al servidor",
+        });
+      }
     } else {
-      Swal.fire({
-        icon: "success",
-        title: "¡Registro exitoso!",
-        text: "Tu cuenta fue creada correctamente",
-        confirmButtonColor: "#ff7300",
-      });
-      setIsLogin(true); // vuelve al login
+      // REGISTRO
+      try {
+        const res = await fetch("http://localhost:3000/clientes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nombre_usuario: email,   // 👈 unificamos con login
+            email,
+            contraseña: password,
+          }),
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          // 👇 opcional: guardar sesión automáticamente al registrarse
+          localStorage.setItem("cliente", JSON.stringify(data.cliente));
+
+          Swal.fire({
+            icon: "success",
+            title: "¡Registro exitoso!",
+            text: "Tu cuenta fue creada correctamente",
+            confirmButtonColor: "#ff7300",
+          });
+          setIsLogin(true);
+        } else {
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: data.message || "No se pudo registrar",
+          });
+        }
+      } catch {
+        Swal.fire({
+          icon: "error",
+          title: "Error de conexión",
+          text: "No se pudo conectar al servidor",
+        });
+      }
     }
   };
 
@@ -37,33 +104,42 @@ function IniciarSesion() {
 
         <form onSubmit={handleSubmit}>
           {!isLogin && (
-            <input type="text" placeholder="Nombre completo" required />
+            <input
+              type="text"
+              placeholder="Nombre completo"
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+              required
+            />
           )}
-          <input type="email" placeholder="Correo electrónico" required />
-          <input type="password" placeholder="Contraseña" required />
+          <input
+            type="email"
+            placeholder="Correo electrónico"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <input
+            type="password"
+            placeholder="Contraseña"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
           <button type="submit" className="boton-login">
             {isLogin ? "Entrar" : "Crear cuenta"}
           </button>
         </form>
 
-        <button
-          id="volver"
-          onClick={() => navigate("/")}
-        >
+        <button id="volver" onClick={() => navigate("/")}>
           Volver
         </button>
 
         <div style={{ marginTop: "15px", textAlign: "center" }}>
           <button
             onClick={() => setIsLogin(!isLogin)}
-            style={{
-              background: "none",
-              border: "none",
-              color: "#ffd700",
-              fontWeight: "bold",
-              cursor: "pointer",
-            }}
+            className="toggle-text"
           >
             {isLogin
               ? "¿No tienes cuenta? Regístrate aquí"
@@ -76,4 +152,3 @@ function IniciarSesion() {
 }
 
 export default IniciarSesion;
-

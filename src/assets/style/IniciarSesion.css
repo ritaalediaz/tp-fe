@@ -1,17 +1,9 @@
-main {
-  display: flex;
-  justify-content: flex-end; /* alinea el contenido a la derecha */
-  align-items: center;
-  min-height: 100vh;
-  padding: 20px;
-}
-
 .formulario {
   background-color: rgba(0, 0, 0, 0.7);
   padding: 30px;
   border-radius: 15px;
   width: 600px;
-  margin: 30px 50px 30px auto; /* Empuja el formulario hacia el margen derecho */
+  margin: 30px 60px 90px 0;   /* 👉 margen derecho para separarlo del borde */
   color: rgb(255, 255, 255);
   font-family: 'Times New Roman', Times, serif;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
@@ -91,29 +83,20 @@ main {
   color: #000;
 }
 
-/* Responsividad */
-@media (max-width: 600px) {
-  .formulario {
-    padding: 20px;
-    margin: 20px;
-    max-width: 90%;
-  }
-
-  .formulario h3 {
-    font-size: 22px;
-  }
-
-  .formulario input,
-  .boton-login,
-  #volver {
-    font-size: 14px;
-    padding: 10px;
-  }
+/* Botón de alternar login/registro */
+.toggle-text {
+  background: none;
+  border: none;
+  color: #ffd700;        /* dorado brillante */
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: underline; /* lo hace más visible como enlace */
+  transition: color 0.3s ease;
+  display: inline-block;
+  margin-top: 10px;
 }
 
-@media (max-width: 768px) {
-  .formulario {
-    width: 90%;
-    margin: 20px auto;
-  }
+.toggle-text:hover {
+  color: #ff7300;        /* naranja al pasar el mouse */
 }

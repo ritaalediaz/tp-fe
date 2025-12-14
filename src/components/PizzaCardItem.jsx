@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from 'react';
+import Swal from 'sweetalert2'; // 👈 importamos SweetAlert2
 
 function PizzaCardItem({ pizza, onAgregar }) {
   const [cantidad, setCantidad] = useState(0);
@@ -12,7 +13,11 @@ function PizzaCardItem({ pizza, onAgregar }) {
       onAgregar(pizza, cantidad);
       setCantidad(0);
     } else {
-      alert("Seleccioná una cantidad válida");
+      Swal.fire({
+        icon: 'warning',
+        title: 'Cantidad inválida',
+        text: 'Seleccioná una cantidad válida',
+      });
     }
   };
 
@@ -28,7 +33,8 @@ function PizzaCardItem({ pizza, onAgregar }) {
       </div>
 
       <h3>{pizza.nombre || "Sin nombre"}</h3>
-      <p>{pizza.descripcion || "Sin descripción"}</p>
+      {/* ❌ Eliminamos la descripción */}
+      
       <p className="precio">Precio: ${pizza.precio || "?"}</p>
 
       <div className="cantidad">

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
-import Swal from 'sweetalert2'; // 👈 importamos SweetAlert2
+import Swal from 'sweetalert2';
 import '../assets/style/contacto.css';
 
 function Contact() {
@@ -12,6 +12,7 @@ function Contact() {
     comentario: ''
   });
 
+  const [, setEnviado] = useState(false);
   const [errores, setErrores] = useState({});
 
   const handleChange = (e) => {
@@ -45,11 +46,14 @@ function Contact() {
 
     if (Object.keys(erroresValidados).length > 0) {
       setErrores(erroresValidados);
+      setEnviado(false);
+
       Swal.fire({
-        icon: 'warning',
-        title: 'Campos incompletos',
-        text: 'Por favor, revisá los errores antes de enviar.',
+        icon: 'error',
+        title: 'Oops...',
+        text: 'Por favor corrige los errores antes de enviar.'
       });
+
       return;
     }
 
@@ -67,13 +71,7 @@ function Contact() {
       'yOGfGlzhWIi4o2aLD'         // Tu Public Key
     )
     .then(() => {
-      Swal.fire({
-        icon: 'success',
-        title: '¡Mensaje enviado!',
-        text: 'Gracias por tu mensaje, te vamos a responder muy pronto 🍕',
-        timer: 2000,
-        showConfirmButton: false
-      });
+      setEnviado(true);
       setFormData({
         nombre: '',
         apellido: '',
@@ -81,13 +79,19 @@ function Contact() {
         email: '',
         comentario: ''
       });
+
+      Swal.fire({
+        icon: 'success',
+        title: '¡Mensaje enviado!',
+        text: 'Gracias por tu consulta, te responderemos muy pronto 🍕'
+      });
     })
     .catch((error) => {
       console.error('❌ Error al enviar consulta:', error);
       Swal.fire({
         icon: 'error',
         title: 'Error',
-        text: 'Hubo un problema al enviar tu consulta. Intentalo de nuevo más tarde.',
+        text: 'Hubo un problema al enviar tu consulta. Intenta nuevamente.'
       });
     });
   };
@@ -98,6 +102,7 @@ function Contact() {
         <h2 id="titulo"><span>Dejános tu Comentario...</span></h2>
 
         <form onSubmit={handleSubmit} noValidate>
+          {/* Inputs y validaciones */}
           <div className="form-group">
             <label htmlFor="nombre">Nombre:</label>
             <input
